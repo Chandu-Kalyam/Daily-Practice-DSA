@@ -1,0 +1,249 @@
+Leetcode:
+1. 125. Valid Palindrome
+Easy
+Topics
+premium lock icon
+Companies
+A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
+
+Given a string s, return true if it is a palindrome, or false otherwise.
+
+ 
+
+Example 1:
+
+Input: s = "A man, a plan, a canal: Panama"
+Output: true
+Explanation: "amanaplanacanalpanama" is a palindrome.
+Example 2:
+
+Input: s = "race a car"
+Output: false
+Explanation: "raceacar" is not a palindrome.
+Example 3:
+
+Input: s = " "
+Output: true
+Explanation: s is an empty string "" after removing non-alphanumeric characters.
+Since an empty string reads the same forward and backward, it is a palindrome.
+ 
+
+Constraints:
+
+1 <= s.length <= 2 * 105
+s consists only of printable ASCII characters.
+solution:
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        cleaned = ''.join(c.lower() for c in s if c.isalnum())
+        return cleaned == cleaned[::-1]
+
+2. 830. Positions of Large Groups
+Easy
+Topics
+premium lock icon
+Companies
+In a string s of lowercase letters, these letters form consecutive groups of the same character.
+
+For example, a string like s = "abbxxxxzyy" has the groups "a", "bb", "xxxx", "z", and "yy".
+
+A group is identified by an interval [start, end], where start and end denote the start and end indices (inclusive) of the group. In the above example, "xxxx" has the interval [3,6].
+
+A group is considered large if it has 3 or more characters.
+
+Return the intervals of every large group sorted in increasing order by start index.
+
+ 
+
+Example 1:
+
+Input: s = "abbxxxxzzy"
+Output: [[3,6]]
+Explanation: "xxxx" is the only large group with start index 3 and end index 6.
+Example 2:
+
+Input: s = "abc"
+Output: []
+Explanation: We have groups "a", "b", and "c", none of which are large groups.
+Example 3:
+
+Input: s = "abcdddeeeeaabbbcd"
+Output: [[3,5],[6,9],[12,14]]
+Explanation: The large groups are "ddd", "eeee", and "bbb".
+ 
+
+Constraints:
+
+1 <= s.length <= 1000
+s contains lowercase English letters only.
+solution:
+class Solution:
+    def largeGroupPositions(self, s: str) -> list[list[int]]:
+        res = []
+        start = 0
+        n = len(s)
+
+        for i in range(1, n + 1):
+            if i == n or s[i] != s[i - 1]:
+                if i - start >= 3:
+                    res.append([start, i - 1])
+                start = i
+
+        return res
+
+3. 1556. Thousand Separator
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an integer n, add a dot (".") as the thousands separator and return it in string format.
+
+ 
+
+Example 1:
+
+Input: n = 987
+Output: "987"
+Example 2:
+
+Input: n = 1234
+Output: "1.234"
+ 
+
+Constraints:
+
+0 <= n <= 231 - 1
+solution:
+class Solution:
+    def thousandSeparator(self, n: int) -> str:
+        s = str(n)
+        if len(s) <= 3:
+            return s
+        # First group: len(s) % 3 chars (or 3 if divisible)
+        first = len(s) % 3 or 3
+        groups = [s[:first]]
+        for i in range(first, len(s), 3):
+            groups.append(s[i:i + 3])
+        return '.'.join(groups)
+
+4. 2446. Determine if Two Events Have Conflict
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given two arrays of strings that represent two inclusive events that happened on the same day, event1 and event2, where:
+
+event1 = [startTime1, endTime1] and
+event2 = [startTime2, endTime2].
+Event times are valid 24 hours format in the form of HH:MM.
+
+A conflict happens when two events have some non-empty intersection (i.e., some moment is common to both events).
+
+Return true if there is a conflict between two events. Otherwise, return false.
+
+ 
+
+Example 1:
+
+Input: event1 = ["01:15","02:00"], event2 = ["02:00","03:00"]
+Output: true
+Explanation: The two events intersect at time 2:00.
+Example 2:
+
+Input: event1 = ["01:00","02:00"], event2 = ["01:20","03:00"]
+Output: true
+Explanation: The two events intersect starting from 01:20 to 02:00.
+Example 3:
+
+Input: event1 = ["10:00","11:00"], event2 = ["14:00","15:00"]
+Output: false
+Explanation: The two events do not intersect.
+ 
+
+Constraints:
+
+event1.length == event2.length == 2
+event1[i].length == event2[i].length == 5
+startTime1 <= endTime1
+startTime2 <= endTime2
+All the event times follow the HH:MM format.
+solution:
+class Solution:
+    def haveConflict(self, event1: list[str], event2: list[str]) -> bool:
+        return event1[0] <= event2[1] and event2[0] <= event1[1]
+
+5. 3813. Vowel-Consonant Score
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a string s consisting of lowercase English letters, spaces, and digits.
+
+Let v be the number of vowels in s and c be the number of consonants in s.
+
+A vowel is one of the letters 'a', 'e', 'i', 'o', or 'u', while any other letter in the English alphabet is considered a consonant.
+
+The score of the string s is defined as follows:
+
+If c > 0, the score = floor(v / c) where floor denotes rounding down to the nearest integer.
+Otherwise, the score = 0.
+Return an integer denoting the score of the string.
+
+ 
+
+Example 1:
+
+Input: s = "cooear"
+
+Output: 2
+
+Explanation:
+
+The string s = "cooear" contains v = 4 vowels ('o', 'o', 'e', 'a') and c = 2 consonants ('c', 'r').
+
+The score is floor(v / c) = floor(4 / 2) = 2.
+
+Example 2:
+
+Input: s = "axeyizou"
+
+Output: 1
+
+Explanation:
+
+The string s = "axeyizou" contains v = 5 vowels ('a', 'e', 'i', 'o', 'u') and c = 3 consonants ('x', 'y', 'z').
+
+The score is floor(v / c) = floor(5 / 3) = 1.
+
+Example 3:
+
+Input: s = "au 123"
+
+Output: 0
+
+Explanation:
+
+The string s = "au 123" contains no consonants (c = 0), so the score is 0.
+
+ 
+
+Constraints:
+
+1 <= s.length <= 100
+s consists of lowercase English letters, spaces and digits.
+solution:
+class Solution:
+    def vowelConsonantScore(self, s: str) -> int:
+        vowels = set("aeiou")
+        v = sum(1 for c in s if c in vowels)
+        c = sum(1 for c in s if c.isalpha() and c not in vowels)
+        score = 0
+
+        if c > 0:
+            score += v // c
+        return score
+
+l = 5

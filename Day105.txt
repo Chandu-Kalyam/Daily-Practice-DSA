@@ -1,0 +1,261 @@
+Leetcode:
+1. 1961. Check If String Is a Prefix of Array
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given a string s and an array of strings words, determine whether s is a prefix string of words.
+
+A string s is a prefix string of words if s can be made by concatenating the first k strings in words for some positive k no larger than words.length.
+
+Return true if s is a prefix string of words, or false otherwise.
+
+ 
+
+Example 1:
+
+Input: s = "iloveleetcode", words = ["i","love","leetcode","apples"]
+Output: true
+Explanation:
+s can be made by concatenating "i", "love", and "leetcode" together.
+Example 2:
+
+Input: s = "iloveleetcode", words = ["apples","i","love","leetcode"]
+Output: false
+Explanation:
+It is impossible to make s using a prefix of arr.
+ 
+
+Constraints:
+
+1 <= words.length <= 100
+1 <= words[i].length <= 20
+1 <= s.length <= 1000
+words[i] and s consist of only lowercase English letters.
+solution:
+class Solution:
+    def isPrefixString(self, s: str, words: list[str]) -> bool:
+        built = ""
+        for w in words:
+            built += w
+            if built == s:
+                return True
+            if len(built) >= len(s):
+                return False
+        return False
+
+2. 1417. Reformat The String
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an alphanumeric string s. (Alphanumeric string is a string consisting of lowercase English letters and digits).
+
+You have to find a permutation of the string where no letter is followed by another letter and no digit is followed by another digit. That is, no two adjacent characters have the same type.
+
+Return the reformatted string or return an empty string if it is impossible to reformat the string.
+
+ 
+
+Example 1:
+
+Input: s = "a0b1c2"
+Output: "0a1b2c"
+Explanation: No two adjacent characters have the same type in "0a1b2c". "a0b1c2", "0a1b2c", "0c2a1b" are also valid permutations.
+Example 2:
+
+Input: s = "leetcode"
+Output: ""
+Explanation: "leetcode" has only characters so we cannot separate them by digits.
+Example 3:
+
+Input: s = "1229857369"
+Output: ""
+Explanation: "1229857369" has only digits so we cannot separate them by characters.
+ 
+
+Constraints:
+
+1 <= s.length <= 500
+s consists of only lowercase English letters and/or digits.
+solution:
+class Solution:
+    def reformat(self, s: str) -> str:
+        letters = [c for c in s if c.isalpha()]
+        digits  = [c for c in s if c.isdigit()]
+
+        if abs(len(letters) - len(digits)) > 1:
+            return ""
+
+        # Ensure `longer` is the more frequent list
+        if len(letters) < len(digits):
+            letters, digits = digits, letters
+
+        # Interleave: longer[0], shorter[0], longer[1], shorter[1], ...
+        res = []
+        for i in range(len(digits)):
+            res.append(letters[i])
+            res.append(digits[i])
+        if len(letters) > len(digits):
+            res.append(letters[-1])
+
+        return ''.join(res)
+
+3. 3136. Valid Word
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+A word is considered valid if:
+
+It contains a minimum of 3 characters.
+It contains only digits (0-9), and English letters (uppercase and lowercase).
+It includes at least one vowel.
+It includes at least one consonant.
+You are given a string word.
+
+Return true if word is valid, otherwise, return false.
+
+Notes:
+
+'a', 'e', 'i', 'o', 'u', and their uppercases are vowels.
+A consonant is an English letter that is not a vowel.
+ 
+
+Example 1:
+
+Input: word = "234Adas"
+
+Output: true
+
+Explanation:
+
+This word satisfies the conditions.
+
+Example 2:
+
+Input: word = "b3"
+
+Output: false
+
+Explanation:
+
+The length of this word is fewer than 3, and does not have a vowel.
+
+Example 3:
+
+Input: word = "a3$e"
+
+Output: false
+
+Explanation:
+
+This word contains a '$' character and does not have a consonant.
+
+ 
+
+Constraints:
+
+1 <= word.length <= 20
+word consists of English uppercase and lowercase letters, digits, '@', '#', and '$'.
+solution:
+class Solution:
+    def isValid(self, word: str) -> bool:
+        if len(word) < 3:
+            return False
+        if not all(c.isalnum() for c in word):
+            return False
+        vowels = set("aeiouAEIOU")
+        has_vowel = any(c in vowels for c in word)
+        has_consonant = any(c.isalpha() and c not in vowels for c in word)
+        return has_vowel and has_consonant
+
+4. 1784. Check if Binary String Has at Most One Segment of Ones
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given a binary string s ​​​​​without leading zeros, return true​​​ if s contains at most one contiguous segment of ones. Otherwise, return false.
+
+ 
+
+Example 1:
+
+Input: s = "1001"
+Output: false
+Explanation: The string has two segments of size 1.
+Example 2:
+
+Input: s = "110"
+Output: true
+ 
+
+Constraints:
+
+1 <= s.length <= 100
+s[i]​​​​ is either '0' or '1'.
+s[0] is '1'.
+solution:
+class Solution:
+    def checkOnesSegment(self, s: str) -> bool:
+        return '01' not in s
+
+5. 205. Isomorphic Strings
+Easy
+Topics
+premium lock icon
+Companies
+Given two strings s and t, determine if they are isomorphic.
+
+Two strings s and t are isomorphic if the characters in s can be replaced to get t.
+
+All occurrences of a character must be replaced with another character while preserving the order of characters. No two characters may map to the same character, but a character may map to itself.
+
+ 
+
+Example 1:
+
+Input: s = "egg", t = "add"
+
+Output: true
+
+Explanation:
+
+The strings s and t can be made identical by:
+
+Mapping 'e' to 'a'.
+Mapping 'g' to 'd'.
+Example 2:
+
+Input: s = "f11", t = "b23"
+
+Output: false
+
+Explanation:
+
+The strings s and t can not be made identical as '1' needs to be mapped to both '2' and '3'.
+
+Example 3:
+
+Input: s = "paper", t = "title"
+
+Output: true
+
+ 
+
+Constraints:
+
+1 <= s.length <= 5 * 104
+t.length == s.length
+s and t consist of any valid ascii character.
+solution:
+class Solution:
+    def isIsomorphic(self, s: str, t: str) -> bool:
+        return len(set(zip(s, t))) == len(set(s)) == len(set(t))
+
+l = 5
+

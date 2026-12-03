@@ -1,0 +1,228 @@
+Leetcode:
+1. 1736. Latest Time by Replacing Hidden Digits
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a string time in the form of  hh:mm, where some of the digits in the string are hidden (represented by ?).
+
+The valid times are those inclusively between 00:00 and 23:59.
+
+Return the latest valid time you can get from time by replacing the hidden digits.
+
+ 
+
+Example 1:
+
+Input: time = "2?:?0"
+Output: "23:50"
+Explanation: The latest hour beginning with the digit '2' is 23 and the latest minute ending with the digit '0' is 50.
+Example 2:
+
+Input: time = "0?:3?"
+Output: "09:39"
+Example 3:
+
+Input: time = "1?:22"
+Output: "19:22"
+ 
+
+Constraints:
+
+time is in the format hh:mm.
+It is guaranteed that you can produce a valid time from the given string.
+solution:
+class Solution:
+    def maximumTime(self, time: str) -> str:
+        h, m = time.split(':')
+
+        if h[0] == '?':
+            h = ('2' if h[1] in '?0123' else '1') + h[1]
+        if h[1] == '?':
+            h = h[0] + ('3' if h[0] == '2' else '9')
+        if m[0] == '?':
+            m = '5' + m[1]
+        if m[1] == '?':
+            m = m[0] + '9'
+
+        return h + ':' + m
+
+2. 1668. Maximum Repeating Substring
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+For a string sequence, a string word is k-repeating if word concatenated k times is a substring of sequence. The word's maximum k-repeating value is the highest value k where word is k-repeating in sequence. If word is not a substring of sequence, word's maximum k-repeating value is 0.
+
+Given strings sequence and word, return the maximum k-repeating value of word in sequence.
+
+ 
+
+Example 1:
+
+Input: sequence = "ababc", word = "ab"
+Output: 2
+Explanation: "abab" is a substring in "ababc".
+Example 2:
+
+Input: sequence = "ababc", word = "ba"
+Output: 1
+Explanation: "ba" is a substring in "ababc". "baba" is not a substring in "ababc".
+Example 3:
+
+Input: sequence = "ababc", word = "ac"
+Output: 0
+Explanation: "ac" is not a substring in "ababc". 
+ 
+
+Constraints:
+
+1 <= sequence.length <= 100
+1 <= word.length <= 100
+sequence and word contains only lowercase English letters.
+solution:
+class Solution:
+    def maxRepeating(self, sequence: str, word: str) -> int:
+        k = 0
+        candidate = word
+        while candidate in sequence:
+            k += 1
+            candidate += word
+        return k
+
+3. 1805. Number of Different Integers in a String
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a string word that consists of digits and lowercase English letters.
+
+You will replace every non-digit character with a space. For example, "a123bc34d8ef34" will become " 123  34 8  34". Notice that you are left with some integers that are separated by at least one space: "123", "34", "8", and "34".
+
+Return the number of different integers after performing the replacement operations on word.
+
+Two integers are considered different if their decimal representations without any leading zeros are different.
+
+ 
+
+Example 1:
+
+Input: word = "a123bc34d8ef34"
+Output: 3
+Explanation: The three different integers are "123", "34", and "8". Notice that "34" is only counted once.
+Example 2:
+
+Input: word = "leet1234code234"
+Output: 2
+Example 3:
+
+Input: word = "a1b01c001"
+Output: 1
+Explanation: The three integers "1", "01", and "001" all represent the same integer because
+the leading zeros are ignored when comparing their decimal values.
+ 
+
+Constraints:
+
+1 <= word.length <= 1000
+word consists of digits and lowercase English letters.
+solution:
+import re
+
+class Solution:
+    def numDifferentIntegers(self, word: str) -> int:
+        return len({int(num) for num in re.findall(r'\d+', word)})
+
+4. 434. Number of Segments in a String
+Easy
+Topics
+premium lock icon
+Companies
+Given a string s, return the number of segments in the string.
+
+A segment is defined to be a contiguous sequence of non-space characters.
+
+ 
+
+Example 1:
+
+Input: s = "Hello, my name is John"
+Output: 5
+Explanation: The five segments are ["Hello,", "my", "name", "is", "John"]
+Example 2:
+
+Input: s = "Hello"
+Output: 1
+ 
+
+Constraints:
+
+0 <= s.length <= 300
+s consists of lowercase and uppercase English letters, digits, or one of the following characters "!@#$%^&*()_+-=',.:".
+The only space character in s is ' '.
+solution:
+class Solution:
+    def countSegments(self, s: str) -> int:
+        return len(s.split())
+
+5. 3114. Latest Time You Can Obtain After Replacing Characters
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a string s representing a 12-hour format time where some of the digits (possibly none) are replaced with a "?".
+
+12-hour times are formatted as "HH:MM", where HH is between 00 and 11, and MM is between 00 and 59. The earliest 12-hour time is 00:00, and the latest is 11:59.
+
+You have to replace all the "?" characters in s with digits such that the time we obtain by the resulting string is a valid 12-hour format time and is the latest possible.
+
+Return the resulting string.
+
+ 
+
+Example 1:
+
+Input: s = "1?:?4"
+
+Output: "11:54"
+
+Explanation: The latest 12-hour format time we can achieve by replacing "?" characters is "11:54".
+
+Example 2:
+
+Input: s = "0?:5?"
+
+Output: "09:59"
+
+Explanation: The latest 12-hour format time we can achieve by replacing "?" characters is "09:59".
+
+ 
+
+Constraints:
+
+s.length == 5
+s[2] is equal to the character ":".
+All characters except s[2] are digits or "?" characters.
+The input is generated such that there is at least one time between "00:00" and "11:59" that you can obtain after replacing the "?" characters.
+solution:
+class Solution:
+    def findLatestTime(self, s: str) -> str:
+        h, m = s.split(':')
+        h, m = list(h), list(m)
+
+        if h[0] == '?':
+            h[0] = '1' if h[1] in '?01' else '0'
+        if h[1] == '?':
+            h[1] = '1' if h[0] == '1' else '9'
+        if m[0] == '?':
+            m[0] = '5'
+        if m[1] == '?':
+            m[1] = '9'
+
+        return ''.join(h) + ':' + ''.join(m)
+
+l = 5

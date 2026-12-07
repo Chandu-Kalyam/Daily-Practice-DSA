@@ -1,0 +1,262 @@
+Leetcode:
+1. 3456. Find Special Substring of Length K
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a string s and an integer k.
+
+Determine if there exists a substring of length exactly k in s that satisfies the following conditions:
+
+The substring consists of only one distinct character (e.g., "aaa" or "bbb").
+If there is a character immediately before the substring, it must be different from the character in the substring.
+If there is a character immediately after the substring, it must also be different from the character in the substring.
+Return true if such a substring exists. Otherwise, return false.
+
+ 
+
+Example 1:
+
+Input: s = "aaabaaa", k = 3
+
+Output: true
+
+Explanation:
+
+The substring s[4..6] == "aaa" satisfies the conditions.
+
+It has a length of 3.
+All characters are the same.
+The character before "aaa" is 'b', which is different from 'a'.
+There is no character after "aaa".
+Example 2:
+
+Input: s = "abc", k = 2
+
+Output: false
+
+Explanation:
+
+There is no substring of length 2 that consists of one distinct character and satisfies the conditions.
+
+ 
+
+Constraints:
+
+1 <= k <= s.length <= 100
+s consists of lowercase English letters only.
+solution:
+from itertools import groupby
+
+class Solution:
+    def hasSpecialSubstring(self, s: str, k: int) -> bool:
+        return any(len(list(g)) == k for _, g in groupby(s))
+
+2. 859. Buddy Strings
+Easy
+Topics
+premium lock icon
+Companies
+Given two strings s and goal, return true if you can swap two letters in s so the result is equal to goal, otherwise, return false.
+
+Swapping letters is defined as taking two indices i and j (0-indexed) such that i != j and swapping the characters at s[i] and s[j].
+
+For example, swapping at indices 0 and 2 in "abcd" results in "cbad".
+ 
+
+Example 1:
+
+Input: s = "ab", goal = "ba"
+Output: true
+Explanation: You can swap s[0] = 'a' and s[1] = 'b' to get "ba", which is equal to goal.
+Example 2:
+
+Input: s = "ab", goal = "ab"
+Output: false
+Explanation: The only letters you can swap are s[0] = 'a' and s[1] = 'b', which results in "ba" != goal.
+Example 3:
+
+Input: s = "aa", goal = "aa"
+Output: true
+Explanation: You can swap s[0] = 'a' and s[1] = 'a' to get "aa", which is equal to goal.
+ 
+
+Constraints:
+
+1 <= s.length, goal.length <= 2 * 104
+s and goal consist of lowercase letters.
+solution:
+class Solution:
+    def buddyStrings(self, s: str, goal: str) -> bool:
+        if len(s) != len(goal):
+            return False
+        if s == goal:
+            return len(set(s)) < len(s)
+
+        diff = [(a, b) for a, b in zip(s, goal) if a != b]
+        return len(diff) == 2 and diff[0] == diff[1][::-1] and \
+               diff[0][0] == diff[1][1] and diff[0][1] == diff[1][0]
+
+3. 925. Long Pressed Name
+Easy
+Topics
+premium lock icon
+Companies
+Your friend is typing his name into a keyboard. Sometimes, when typing a character c, the key might get long pressed, and the character will be typed 1 or more times.
+
+You examine the typed characters of the keyboard. Return True if it is possible that it was your friends name, with some characters (possibly none) being long pressed.
+
+ 
+
+Example 1:
+
+Input: name = "alex", typed = "aaleex"
+Output: true
+Explanation: 'a' and 'e' in 'alex' were long pressed.
+Example 2:
+
+Input: name = "saeed", typed = "ssaaedd"
+Output: false
+Explanation: 'e' must have been pressed twice, but it was not in the typed output.
+ 
+
+Constraints:
+
+1 <= name.length, typed.length <= 1000
+name and typed consist of only lowercase English letters.
+solution:
+from itertools import groupby
+
+class Solution:
+    def isLongPressedName(self, name: str, typed: str) -> bool:
+        def rle(s):
+            return [(c, len(list(g))) for c, g in groupby(s)]
+
+        a, b = rle(name), rle(typed)
+        return (len(a) == len(b)
+                and all(c1 == c2 and n2 >= n1 for (c1, n1), (c2, n2) in zip(a, b)))
+
+4. 3582. Generate Tag for Video Caption
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a string caption representing the caption for a video.
+
+The following actions must be performed in order to generate a valid tag for the video:
+
+Combine all words in the string into a single camelCase string prefixed with '#'. A camelCase string is one where the first letter of all words except the first one is capitalized. All characters after the first character in each word must be lowercase.
+
+Remove all characters that are not an English letter, except the first '#'.
+
+Truncate the result to a maximum of 100 characters.
+
+Return the tag after performing the actions on caption.
+
+ 
+
+Example 1:
+
+Input: caption = "Leetcode daily streak achieved"
+
+Output: "#leetcodeDailyStreakAchieved"
+
+Explanation:
+
+The first letter for all words except "leetcode" should be capitalized.
+
+Example 2:
+
+Input: caption = "can I Go There"
+
+Output: "#canIGoThere"
+
+Explanation:
+
+The first letter for all words except "can" should be capitalized.
+
+Example 3:
+
+Input: caption = "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+
+Output: "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+
+Explanation:
+
+Since the first word has length 101, we need to truncate the last two letters from the word.
+
+ 
+
+Constraints:
+
+1 <= caption.length <= 150
+caption consists only of English letters and ' '.
+solution:
+class Solution:
+    def generateTag(self, caption: str) -> str:
+        words = caption.split()
+        if not words:
+            return "#"
+        parts = [words[0].lower()]
+        for w in words[1:]:
+            parts.append(w.capitalize())
+        tag = "#" + "".join(parts)
+        tag = "#" + ''.join(c for c in tag[1:] if c.isalpha())
+        return tag[:100]
+
+5. 2047. Number of Valid Words in a Sentence
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+A sentence consists of lowercase letters ('a' to 'z'), digits ('0' to '9'), hyphens ('-'), punctuation marks ('!', '.', and ','), and spaces (' ') only. Each sentence can be broken down into one or more tokens separated by one or more spaces ' '.
+
+A token is a valid word if all three of the following are true:
+
+It only contains lowercase letters, hyphens, and/or punctuation (no digits).
+There is at most one hyphen '-'. If present, it must be surrounded by lowercase characters ("a-b" is valid, but "-ab" and "ab-" are not valid).
+There is at most one punctuation mark. If present, it must be at the end of the token ("ab,", "cd!", and "." are valid, but "a!b" and "c.," are not valid).
+Examples of valid words include "a-b.", "afad", "ba-c", "a!", and "!".
+
+Given a string sentence, return the number of valid words in sentence.
+
+ 
+
+Example 1:
+
+Input: sentence = "cat and  dog"
+Output: 3
+Explanation: The valid words in the sentence are "cat", "and", and "dog".
+Example 2:
+
+Input: sentence = "!this  1-s b8d!"
+Output: 0
+Explanation: There are no valid words in the sentence.
+"!this" is invalid because it starts with a punctuation mark.
+"1-s" and "b8d" are invalid because they contain digits.
+Example 3:
+
+Input: sentence = "alice and  bob are playing stone-game10"
+Output: 5
+Explanation: The valid words in the sentence are "alice", "and", "bob", "are", and "playing".
+"stone-game10" is invalid because it contains digits.
+ 
+
+Constraints:
+
+1 <= sentence.length <= 1000
+sentence only contains lowercase English letters, digits, ' ', '-', '!', '.', and ','.
+There will be at least 1 token.
+solution:
+import re
+
+class Solution:
+    def countValidWords(self, sentence: str) -> int:
+        tokens = sentence.split()
+        pattern = r'^([a-z]+(-[a-z]+)?[!.,]?|[!.,])$'
+        return sum(1 for t in tokens if re.match(pattern, t))
+
+l = 5

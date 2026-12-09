@@ -1,0 +1,307 @@
+Leetcode:
+1. 3643. Flip Square Submatrix Vertically
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an m x n integer matrix grid, and three integers x, y, and k.
+
+The integers x and y represent the row and column indices of the top-left corner of a square submatrix and the integer k represents the size (side length) of the square submatrix.
+
+Your task is to flip the submatrix by reversing the order of its rows vertically.
+
+Return the updated matrix.
+
+ 
+
+Example 1:
+
+
+Input: grid = [[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]], x = 1, y = 0, k = 3
+
+Output: [[1,2,3,4],[13,14,15,8],[9,10,11,12],[5,6,7,16]]
+
+Explanation:
+
+The diagram above shows the grid before and after the transformation.
+
+Example 2:
+
+​​​​​​​
+Input: 
+grid = [[3,4,2,3],[2,3,4,2]], x = 0, y = 2, k = 2
+
+Output: [[3,4,4,2],[2,3,2,3]]
+
+Explanation:
+
+The diagram above shows the grid before and after the transformation.
+
+ 
+
+Constraints:
+
+m == grid.length
+n == grid[i].length
+1 <= m, n <= 50
+1 <= grid[i][j] <= 100
+0 <= x < m
+0 <= y < n
+1 <= k <= min(m - x, n - y)
+solution:
+class Solution:
+    def reverseSubmatrix(self, grid: list[list[int]], x: int, y: int, k: int) -> list[list[int]]:
+        # Extract the submatrix rows (only the k columns)
+        sub = [row[y:y + k] for row in grid[x:x + k]]
+        # Reverse the order of rows
+        sub.reverse()
+        # Write back
+        for i in range(k):
+            grid[x + i][y:y + k] = sub[i]
+        return grid
+
+2. 2500. Delete Greatest Value in Each Row
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an m x n matrix grid consisting of positive integers.
+
+Perform the following operation until grid becomes empty:
+
+Delete the element with the greatest value from each row. If multiple such elements exist, delete any of them.
+Add the maximum of deleted elements to the answer.
+Note that the number of columns decreases by one after each operation.
+
+Return the answer after performing the operations described above.
+
+ 
+
+Example 1:
+
+
+Input: grid = [[1,2,4],[3,3,1]]
+Output: 8
+Explanation: The diagram above shows the removed values in each step.
+- In the first operation, we remove 4 from the first row and 3 from the second row (notice that, there are two cells with value 3 and we can remove any of them). We add 4 to the answer.
+- In the second operation, we remove 2 from the first row and 3 from the second row. We add 3 to the answer.
+- In the third operation, we remove 1 from the first row and 1 from the second row. We add 1 to the answer.
+The final answer = 4 + 3 + 1 = 8.
+Example 2:
+
+
+Input: grid = [[10]]
+Output: 10
+Explanation: The diagram above shows the removed values in each step.
+- In the first operation, we remove 10 from the first row. We add 10 to the answer.
+The final answer = 10.
+ 
+
+Constraints:
+
+m == grid.length
+n == grid[i].length
+1 <= m, n <= 50
+1 <= grid[i][j] <= 100
+solution:
+class Solution:
+    def deleteGreatestValue(self, grid: list[list[int]]) -> int:
+        sorted_grid = [sorted(row) for row in grid]
+        columns = zip(*sorted_grid)   # transpose: each tuple is one column
+        return sum(max(col) for col in columns)
+
+3. 2200. Find All K-Distant Indices in an Array
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 0-indexed integer array nums and two integers key and k. A k-distant index is an index i of nums for which there exists at least one index j such that |i - j| <= k and nums[j] == key.
+
+Return a list of all k-distant indices sorted in increasing order.
+
+ 
+
+Example 1:
+
+Input: nums = [3,4,9,1,3,9,5], key = 9, k = 1
+Output: [1,2,3,4,5,6]
+Explanation: Here, nums[2] == key and nums[5] == key.
+- For index 0, |0 - 2| > k and |0 - 5| > k, so there is no j where |0 - j| <= k and nums[j] == key. Thus, 0 is not a k-distant index.
+- For index 1, |1 - 2| <= k and nums[2] == key, so 1 is a k-distant index.
+- For index 2, |2 - 2| <= k and nums[2] == key, so 2 is a k-distant index.
+- For index 3, |3 - 2| <= k and nums[2] == key, so 3 is a k-distant index.
+- For index 4, |4 - 5| <= k and nums[5] == key, so 4 is a k-distant index.
+- For index 5, |5 - 5| <= k and nums[5] == key, so 5 is a k-distant index.
+- For index 6, |6 - 5| <= k and nums[5] == key, so 6 is a k-distant index.
+Thus, we return [1,2,3,4,5,6] which is sorted in increasing order. 
+Example 2:
+
+Input: nums = [2,2,2,2,2], key = 2, k = 2
+Output: [0,1,2,3,4]
+Explanation: For all indices i in nums, there exists some index j such that |i - j| <= k and nums[j] == key, so every index is a k-distant index. 
+Hence, we return [0,1,2,3,4].
+ 
+
+Constraints:
+
+1 <= nums.length <= 1000
+1 <= nums[i] <= 1000
+key is an integer from the array nums.
+1 <= k <= nums.length
+solution:
+class Solution:
+    def findKDistantIndices(self, nums: list[int], key: int, k: int) -> list[int]:
+        n = len(nums)
+        result = []
+        reach = -1  # rightmost covered index so far
+
+        for j in range(n):
+            if nums[j] == key:
+                lo = max(j - k, reach + 1, 0)  # start after last covered
+                hi = min(j + k, n - 1)
+                for i in range(lo, hi + 1):
+                    result.append(i)
+                reach = max(reach, hi)
+
+        return result
+
+4. 3898. Find the Degree of Each Vertex
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 2D integer array matrix of size n x n representing the adjacency matrix of an undirected graph with n vertices labeled from 0 to n - 1.
+
+matrix[i][j] = 1 indicates that there is an edge between vertices i and j.
+matrix[i][j] = 0 indicates that there is no edge between vertices i and j.
+The degree of a vertex is the number of edges connected to it.
+
+Return an integer array ans of size n where ans[i] represents the degree of vertex i.
+
+ 
+
+Example 1:
+
+
+
+Input: matrix = [[0,1,1],[1,0,1],[1,1,0]]
+
+Output: [2,2,2]
+
+Explanation:
+
+Vertex 0 is connected to vertices 1 and 2, so its degree is 2.
+Vertex 1 is connected to vertices 0 and 2, so its degree is 2.
+Vertex 2 is connected to vertices 0 and 1, so its degree is 2.
+Thus, the answer is [2, 2, 2].
+
+Example 2:
+
+
+
+Input: matrix = [[0,1,0],[1,0,0],[0,0,0]]
+
+Output: [1,1,0]
+
+Explanation:
+
+Vertex 0 is connected to vertex 1, so its degree is 1.
+Vertex 1 is connected to vertex 0, so its degree is 1.
+Vertex 2 is not connected to any vertex, so its degree is 0.
+Thus, the answer is [1, 1, 0].
+
+Example 3:
+
+Input: matrix = [[0]]
+
+Output: [0]
+
+Explanation:
+
+There is only one vertex and it has no edges connected to it. Thus, the answer is [0].
+
+ 
+
+Constraints:
+
+1 <= n == matrix.length == matrix[i].length <= 100​​​​​​​
+​​​​​​​matrix[i][i] == 0
+matrix[i][j] is either 0 or 1
+matrix[i][j] == matrix[j][i]
+solution:
+class Solution:
+    def findDegrees(self, matrix: list[list[int]]) -> list[int]:
+        return [sum(row) for row in matrix]
+
+5. 3248. Snake in Matrix
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+There is a snake in an n x n matrix grid and can move in four possible directions. Each cell in the grid is identified by the position: grid[i][j] = (i * n) + j.
+
+The snake starts at cell 0 and follows a sequence of commands.
+
+You are given an integer n representing the size of the grid and an array of strings commands where each command[i] is either "UP", "RIGHT", "DOWN", and "LEFT". It's guaranteed that the snake will remain within the grid boundaries throughout its movement.
+
+Return the position of the final cell where the snake ends up after executing commands.
+
+ 
+
+Example 1:
+
+Input: n = 2, commands = ["RIGHT","DOWN"]
+
+Output: 3
+
+Explanation:
+
+0	1
+2	3
+0	1
+2	3
+0	1
+2	3
+Example 2:
+
+Input: n = 3, commands = ["DOWN","RIGHT","UP"]
+
+Output: 1
+
+Explanation:
+
+0	1	2
+3	4	5
+6	7	8
+0	1	2
+3	4	5
+6	7	8
+0	1	2
+3	4	5
+6	7	8
+0	1	2
+3	4	5
+6	7	8
+ 
+
+Constraints:
+
+2 <= n <= 10
+1 <= commands.length <= 100
+commands consists only of "UP", "RIGHT", "DOWN", and "LEFT".
+The input is generated such the snake will not move outside of the boundaries.
+solution:
+class Solution:
+    def finalPositionOfSnake(self, n: int, commands: list[str]) -> int:
+        pos = 0
+        delta = {"RIGHT": 1, "LEFT": -1, "DOWN": n, "UP": -n}
+        for cmd in commands:
+            pos += delta[cmd]
+        return pos
+
+l = 5

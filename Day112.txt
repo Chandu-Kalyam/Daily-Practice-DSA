@@ -1,0 +1,290 @@
+Leetcode:
+1. 883. Projection Area of 3D Shapes
+Easy
+Topics
+premium lock icon
+Companies
+You are given an n x n grid where we place some 1 x 1 x 1 cubes that are axis-aligned with the x, y, and z axes.
+
+Each value v = grid[i][j] represents a tower of v cubes placed on top of the cell (i, j).
+
+We view the projection of these cubes onto the xy, yz, and zx planes.
+
+A projection is like a shadow, that maps our 3-dimensional figure to a 2-dimensional plane. We are viewing the "shadow" when looking at the cubes from the top, the front, and the side.
+
+Return the total area of all three projections.
+
+ 
+
+Example 1:
+
+
+Input: grid = [[1,2],[3,4]]
+Output: 17
+Explanation: Here are the three projections ("shadows") of the shape made with each axis-aligned plane.
+Example 2:
+
+Input: grid = [[2]]
+Output: 5
+Example 3:
+
+Input: grid = [[1,0],[0,2]]
+Output: 8
+ 
+
+Constraints:
+
+n == grid.length == grid[i].length
+1 <= n <= 50
+0 <= grid[i][j] <= 50
+solution:
+class Solution:
+    def projectionArea(self, grid: list[list[int]]) -> int:
+        top = sum(v > 0 for row in grid for v in row)
+        side = sum(max(row) for row in grid)
+        front = sum(max(col) for col in zip(*grid))
+        return top + side + front
+
+2. 3684. Maximize Sum of At Most K Distinct Elements
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a positive integer array nums and an integer k.
+
+Choose at most k elements from nums so that their sum is maximized. However, the chosen numbers must be distinct.
+
+Return an array containing the chosen numbers in strictly descending order.
+
+ 
+
+Example 1:
+
+Input: nums = [84,93,100,77,90], k = 3
+
+Output: [100,93,90]
+
+Explanation:
+
+The maximum sum is 283, which is attained by choosing 93, 100 and 90. We rearrange them in strictly descending order as [100, 93, 90].
+
+Example 2:
+
+Input: nums = [84,93,100,77,93], k = 3
+
+Output: [100,93,84]
+
+Explanation:
+
+The maximum sum is 277, which is attained by choosing 84, 93 and 100. We rearrange them in strictly descending order as [100, 93, 84]. We cannot choose 93, 100 and 93 because the chosen numbers must be distinct.
+
+Example 3:
+
+Input: nums = [1,1,1,2,2,2], k = 6
+
+Output: [2,1]
+
+Explanation:
+
+The maximum sum is 3, which is attained by choosing 1 and 2. We rearrange them in strictly descending order as [2, 1].
+
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+1 <= nums[i] <= 109
+1 <= k <= nums.length
+solution:
+class Solution:
+    def maxSumDistinct(self, nums: list[int], k: int) -> list[int]:
+        return sorted(set(nums), reverse=True)[:k]
+
+3. 3903. Smallest Stable Index I
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer array nums of length n and an integer k.
+
+For each index i, define its instability score as max(nums[0..i]) - min(nums[i..n - 1]).
+
+In other words:
+
+max(nums[0..i]) is the largest value among the elements from index 0 to index i.
+min(nums[i..n - 1]) is the smallest value among the elements from index i to index n - 1.
+An index i is called stable if its instability score is less than or equal to k.
+
+Return the smallest stable index. If no such index exists, return -1.
+
+ 
+
+Example 1:
+
+Input: nums = [5,0,1,4], k = 3
+
+Output: 3
+
+Explanation:
+
+At index 0: The maximum in [5] is 5, and the minimum in [5, 0, 1, 4] is 0, so the instability score is 5 - 0 = 5.
+At index 1: The maximum in [5, 0] is 5, and the minimum in [0, 1, 4] is 0, so the instability score is 5 - 0 = 5.
+At index 2: The maximum in [5, 0, 1] is 5, and the minimum in [1, 4] is 1, so the instability score is 5 - 1 = 4.
+At index 3: The maximum in [5, 0, 1, 4] is 5, and the minimum in [4] is 4, so the instability score is 5 - 4 = 1.
+This is the first index with an instability score less than or equal to k = 3. Thus, the answer is 3.
+Example 2:
+
+Input: nums = [3,2,1], k = 1
+
+Output: -1
+
+Explanation:
+
+At index 0, the instability score is 3 - 1 = 2.
+At index 1, the instability score is 3 - 1 = 2.
+At index 2, the instability score is 3 - 1 = 2.
+None of these values is less than or equal to k = 1, so the answer is -1.
+Example 3:
+
+Input: nums = [0], k = 0
+
+Output: 0
+
+Explanation:
+
+At index 0, the instability score is 0 - 0 = 0, which is less than or equal to k = 0. Therefore, the answer is 0.
+
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+0 <= nums[i] <= 109
+0 <= k <= 109
+solution:
+class Solution:
+    def firstStableIndex(self, nums: list[int], k: int) -> int:
+        n = len(nums)
+        for i in range(n):
+            lo = max(nums[:i + 1])   # max of nums[0..i]
+            hi = min(nums[i:])       # min of nums[i..n-1]
+            if lo - hi <= k:
+                return i
+        return -1
+
+4. 2341. Maximum Number of Pairs in Array
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 0-indexed integer array nums. In one operation, you may do the following:
+
+Choose two integers in nums that are equal.
+Remove both integers from nums, forming a pair.
+The operation is done on nums as many times as possible.
+
+Return a 0-indexed integer array answer of size 2 where answer[0] is the number of pairs that are formed and answer[1] is the number of leftover integers in nums after doing the operation as many times as possible.
+
+ 
+
+Example 1:
+
+Input: nums = [1,3,2,1,3,2,2]
+Output: [3,1]
+Explanation:
+Form a pair with nums[0] and nums[3] and remove them from nums. Now, nums = [3,2,3,2,2].
+Form a pair with nums[0] and nums[2] and remove them from nums. Now, nums = [2,2,2].
+Form a pair with nums[0] and nums[1] and remove them from nums. Now, nums = [2].
+No more pairs can be formed. A total of 3 pairs have been formed, and there is 1 number leftover in nums.
+Example 2:
+
+Input: nums = [1,1]
+Output: [1,0]
+Explanation: Form a pair with nums[0] and nums[1] and remove them from nums. Now, nums = [].
+No more pairs can be formed. A total of 1 pair has been formed, and there are 0 numbers leftover in nums.
+Example 3:
+
+Input: nums = [0]
+Output: [0,1]
+Explanation: No pairs can be formed, and there is 1 number leftover in nums.
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+0 <= nums[i] <= 100
+solution:
+from collections import Counter
+class Solution:
+    def numberOfPairs(self, nums: list[int]) -> list[int]:
+        counters = Counter(nums).values()
+        pairs = sum(v // 2 for v in counters)
+        unpairs = sum(v % 2 for v in counters)
+        return [pairs, unpairs]
+
+5. 3318. Find X-Sum of All K-Long Subarrays I
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an array nums of n integers and two integers k and x.
+
+The x-sum of an array is calculated by the following procedure:
+
+Count the occurrences of all elements in the array.
+Keep only the occurrences of the top x most frequent elements. If two elements have the same number of occurrences, the element with the bigger value is considered more frequent.
+Calculate the sum of the resulting array.
+Note that if an array has less than x distinct elements, its x-sum is the sum of the array.
+
+Return an integer array answer of length n - k + 1 where answer[i] is the x-sum of the subarray nums[i..i + k - 1].
+
+ 
+
+Example 1:
+
+Input: nums = [1,1,2,2,3,4,2,3], k = 6, x = 2
+
+Output: [6,10,12]
+
+Explanation:
+
+For subarray [1, 1, 2, 2, 3, 4], only elements 1 and 2 will be kept in the resulting array. Hence, answer[0] = 1 + 1 + 2 + 2.
+For subarray [1, 2, 2, 3, 4, 2], only elements 2 and 4 will be kept in the resulting array. Hence, answer[1] = 2 + 2 + 2 + 4. Note that 4 is kept in the array since it is bigger than 3 and 1 which occur the same number of times.
+For subarray [2, 2, 3, 4, 2, 3], only elements 2 and 3 are kept in the resulting array. Hence, answer[2] = 2 + 2 + 2 + 3 + 3.
+Example 2:
+
+Input: nums = [3,8,7,8,7,5], k = 2, x = 2
+
+Output: [11,15,15,15,12]
+
+Explanation:
+
+Since k == x, answer[i] is equal to the sum of the subarray nums[i..i + k - 1].
+
+ 
+
+Constraints:
+
+1 <= n == nums.length <= 50
+1 <= nums[i] <= 50
+1 <= x <= k <= nums.length
+solution:
+from collections import Counter
+
+class Solution:
+    def findXSum(self, nums: list[int], k: int, x: int) -> list[int]:
+        n = len(nums)
+        ans = []
+        for i in range(n - k + 1):
+            window = nums[i:i + k]
+            freq = Counter(window)
+            top_vals = sorted(freq, key=lambda v: (freq[v], v), reverse=True)[:x]
+            kept = set(top_vals)
+            ans.append(sum(v for v in window if v in kept))
+        return ans
+
+l = 5

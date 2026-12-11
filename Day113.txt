@@ -1,0 +1,242 @@
+Leetcode:
+1. 506. Relative Ranks
+Easy
+Topics
+premium lock icon
+Companies
+You are given an integer array score of size n, where score[i] is the score of the ith athlete in a competition. All the scores are guaranteed to be unique.
+
+The athletes are placed based on their scores, where the 1st place athlete has the highest score, the 2nd place athlete has the 2nd highest score, and so on. The placement of each athlete determines their rank:
+
+The 1st place athlete's rank is "Gold Medal".
+The 2nd place athlete's rank is "Silver Medal".
+The 3rd place athlete's rank is "Bronze Medal".
+For the 4th place to the nth place athlete, their rank is their placement number (i.e., the xth place athlete's rank is "x").
+Return an array answer of size n where answer[i] is the rank of the ith athlete.
+
+ 
+
+Example 1:
+
+Input: score = [5,4,3,2,1]
+Output: ["Gold Medal","Silver Medal","Bronze Medal","4","5"]
+Explanation: The placements are [1st, 2nd, 3rd, 4th, 5th].
+Example 2:
+
+Input: score = [10,3,8,9,4]
+Output: ["Gold Medal","5","Bronze Medal","Silver Medal","4"]
+Explanation: The placements are [1st, 5th, 3rd, 2nd, 4th].
+
+ 
+
+Constraints:
+
+n == score.length
+1 <= n <= 104
+0 <= score[i] <= 106
+All the values in score are unique.
+solution:
+class Solution:
+    def findRelativeRanks(self, score: list[int]) -> list[str]:
+        order = sorted(range(len(score)), key=lambda i: -score[i])
+        medals = ["Gold Medal", "Silver Medal", "Bronze Medal"]
+        rank_of = {i: medals[r] if r < 3 else str(r + 1) for r, i in enumerate(order)}
+        return [rank_of[i] for i in range(len(score))]
+
+2. 1710. Maximum Units on a Truck
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are assigned to put some amount of boxes onto one truck. You are given a 2D array boxTypes, where boxTypes[i] = [numberOfBoxesi, numberOfUnitsPerBoxi]:
+
+numberOfBoxesi is the number of boxes of type i.
+numberOfUnitsPerBoxi is the number of units in each box of the type i.
+You are also given an integer truckSize, which is the maximum number of boxes that can be put on the truck. You can choose any boxes to put on the truck as long as the number of boxes does not exceed truckSize.
+
+Return the maximum total number of units that can be put on the truck.
+
+ 
+
+Example 1:
+
+Input: boxTypes = [[1,3],[2,2],[3,1]], truckSize = 4
+Output: 8
+Explanation: There are:
+- 1 box of the first type that contains 3 units.
+- 2 boxes of the second type that contain 2 units each.
+- 3 boxes of the third type that contain 1 unit each.
+You can take all the boxes of the first and second types, and one box of the third type.
+The total number of units will be = (1 * 3) + (2 * 2) + (1 * 1) = 8.
+Example 2:
+
+Input: boxTypes = [[5,10],[2,5],[4,7],[3,9]], truckSize = 10
+Output: 91
+ 
+
+Constraints:
+
+1 <= boxTypes.length <= 1000
+1 <= numberOfBoxesi, numberOfUnitsPerBoxi <= 1000
+1 <= truckSize <= 106
+solution:
+class Solution:
+    def maximumUnits(self, boxTypes: list[list[int]], truckSize: int) -> int:
+        buckets = [0] * 1001
+        for count, units in boxTypes:
+            buckets[units] += count
+        total = 0
+        for units in range(1000, 0, -1):
+            if truckSize == 0:
+                break
+            take = min(buckets[units], truckSize)
+            total += take * units
+            truckSize -= take
+        return total
+
+3. 2951. Find the Peaks
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 0-indexed array mountain. Your task is to find all the peaks in the mountain array.
+
+Return an array that consists of indices of peaks in the given array in any order.
+
+Notes:
+
+A peak is defined as an element that is strictly greater than its neighboring elements.
+The first and last elements of the array are not a peak.
+ 
+
+Example 1:
+
+Input: mountain = [2,4,4]
+Output: []
+Explanation: mountain[0] and mountain[2] can not be a peak because they are first and last elements of the array.
+mountain[1] also can not be a peak because it is not strictly greater than mountain[2].
+So the answer is [].
+Example 2:
+
+Input: mountain = [1,4,3,8,5]
+Output: [1,3]
+Explanation: mountain[0] and mountain[4] can not be a peak because they are first and last elements of the array.
+mountain[2] also can not be a peak because it is not strictly greater than mountain[3] and mountain[1].
+But mountain [1] and mountain[3] are strictly greater than their neighboring elements.
+So the answer is [1,3].
+ 
+
+Constraints:
+
+3 <= mountain.length <= 100
+1 <= mountain[i] <= 100
+solution:
+class Solution:
+    def findPeaks(self, mountain: list[int]) -> list[int]:
+        return [
+            i for i in range(1, len(mountain) - 1)
+            if mountain[i] > mountain[i - 1] and mountain[i] > mountain[i + 1]
+        ]
+
+4. 1200. Minimum Absolute Difference
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an array of distinct integers arr, find all pairs of elements with the minimum absolute difference of any two elements.
+
+Return a list of pairs in ascending order(with respect to pairs), each pair [a, b] follows
+
+a, b are from arr
+a < b
+b - a equals to the minimum absolute difference of any two elements in arr
+ 
+
+Example 1:
+
+Input: arr = [4,2,1,3]
+Output: [[1,2],[2,3],[3,4]]
+Explanation: The minimum absolute difference is 1. List all pairs with difference equal to 1 in ascending order.
+Example 2:
+
+Input: arr = [1,3,6,10,15]
+Output: [[1,3]]
+Example 3:
+
+Input: arr = [3,8,-10,23,19,-4,-14,27]
+Output: [[-14,-10],[19,23],[23,27]]
+ 
+
+Constraints:
+
+2 <= arr.length <= 105
+-106 <= arr[i] <= 106
+solution:
+class Solution:
+    def minimumAbsDifference(self, arr: list[int]) -> list[list[int]]:
+        arr.sort()
+        min_diff = min(arr[i+1] - arr[i] for i in range(len(arr) - 1))
+        return [[arr[i], arr[i+1]] for i in range(len(arr) - 1) if arr[i+1] - arr[i] == min_diff]
+
+5. 4052. Cyclically Shift Rows and Columns
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer n, a 2D integer array grid of size n x n, and two integer arrays rowShift and colShift, each of length n, where:
+
+rowShift[i] represents the number of positions to cyclically shift the ith row of grid to the left.
+colShift[j] represents the number of positions to cyclically shift the jth column of grid upward.
+First, cyclically shift each row according to rowShift, then cyclically shift each column of the resulting grid according to colShift.
+
+Return the resulting grid after performing all the shifts.
+
+A cyclic left shift of a row by k positions moves the element at column j to column (j - k + n) % n. All other rows remain unchanged.
+
+A cyclic upward shift of a column by k positions moves the element at row i to row (i - k + n) % n. All other columns remain unchanged.
+
+ 
+
+Example 1:
+
+Input: n = 2, grid = [[1,2],[3,4]], rowShift = [1,0], colShift = [0,1]
+
+Output: [[2,4],[3,1]]
+
+Explanation:
+
+The grid changes as follows:
+
+
+
+Example 2:
+
+Input: n = 3, grid = [[1,2,3],[4,5,6],[7,8,9]], rowShift = [1,2,0], colShift = [2,2,1]
+
+Output: [[7,8,5],[2,3,9],[6,4,1]]
+
+Explanation:
+
+The grid changes as follows:
+
+
+
+ 
+
+Constraints:
+
+1 <= n == grid.length == grid[i].length <= 10
+1 <= grid[i][j] <= 100
+rowShift.length == colShift.length == n
+0 <= rowShift[i], colShift[i] < n
+solution:
+class Solution:
+    def cyclicShift(self, n: int, grid: list[list[int]], rowShift: list[int], colShift: list[int]) -> list[list[int]]:
+        after_rows = [[grid[i][(j + rowShift[i]) % n] for j in range(n)] for i in range(n)]
+        return [[after_rows[(i + colShift[j]) % n][j] for j in range(n)] for i in range(n)]
+
+l = 5

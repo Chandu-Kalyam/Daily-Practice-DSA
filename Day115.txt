@@ -1,0 +1,231 @@
+Leetcode:
+1. 3028. Ant on the Boundary
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+An ant is on a boundary. It sometimes goes left and sometimes right.
+
+You are given an array of non-zero integers nums. The ant starts reading nums from the first element of it to its end. At each step, it moves according to the value of the current element:
+
+If nums[i] < 0, it moves left by -nums[i] units.
+If nums[i] > 0, it moves right by nums[i] units.
+Return the number of times the ant returns to the boundary.
+
+Notes:
+
+There is an infinite space on both sides of the boundary.
+We check whether the ant is on the boundary only after it has moved |nums[i]| units. In other words, if the ant crosses the boundary during its movement, it does not count.
+ 
+
+Example 1:
+
+Input: nums = [2,3,-5]
+Output: 1
+Explanation: After the first step, the ant is 2 steps to the right of the boundary.
+After the second step, the ant is 5 steps to the right of the boundary.
+After the third step, the ant is on the boundary.
+So the answer is 1.
+Example 2:
+
+Input: nums = [3,2,-3,-4]
+Output: 0
+Explanation: After the first step, the ant is 3 steps to the right of the boundary.
+After the second step, the ant is 5 steps to the right of the boundary.
+After the third step, the ant is 2 steps to the right of the boundary.
+After the fourth step, the ant is 2 steps to the left of the boundary.
+The ant never returned to the boundary, so the answer is 0.
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+-10 <= nums[i] <= 10
+nums[i] != 0
+solution:
+from itertools import accumulate
+
+class Solution:
+    def returnToBoundaryCount(self, nums: list[int]) -> int:
+        return sum(1 for p in accumulate(nums) if p == 0)
+
+2. 1337. The K Weakest Rows in a Matrix
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an m x n binary matrix mat of 1's (representing soldiers) and 0's (representing civilians). The soldiers are positioned in front of the civilians. That is, all the 1's will appear to the left of all the 0's in each row.
+
+A row i is weaker than a row j if one of the following is true:
+
+The number of soldiers in row i is less than the number of soldiers in row j.
+Both rows have the same number of soldiers and i < j.
+Return the indices of the k weakest rows in the matrix ordered from weakest to strongest.
+
+ 
+
+Example 1:
+
+Input: mat = 
+[[1,1,0,0,0],
+ [1,1,1,1,0],
+ [1,0,0,0,0],
+ [1,1,0,0,0],
+ [1,1,1,1,1]], 
+k = 3
+Output: [2,0,3]
+Explanation: 
+The number of soldiers in each row is: 
+- Row 0: 2 
+- Row 1: 4 
+- Row 2: 1 
+- Row 3: 2 
+- Row 4: 5 
+The rows ordered from weakest to strongest are [2,0,3,1,4].
+Example 2:
+
+Input: mat = 
+[[1,0,0,0],
+ [1,1,1,1],
+ [1,0,0,0],
+ [1,0,0,0]], 
+k = 2
+Output: [0,2]
+Explanation: 
+The number of soldiers in each row is: 
+- Row 0: 1 
+- Row 1: 4 
+- Row 2: 1 
+- Row 3: 1 
+The rows ordered from weakest to strongest are [0,2,3,1].
+ 
+
+Constraints:
+
+m == mat.length
+n == mat[i].length
+2 <= n, m <= 100
+1 <= k <= m
+matrix[i][j] is either 0 or 1.
+solution:
+class Solution:
+    def kWeakestRows(self, mat: list[list[int]], k: int) -> list[int]:
+        return sorted(range(len(mat)), key=lambda i: (sum(mat[i]), i))[:k]
+
+3. 2441. Largest Positive Integer That Exists With Its Negative
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an integer array nums that does not contain any zeros, find the largest positive integer k such that -k also exists in the array.
+
+Return the positive integer k. If there is no such integer, return -1.
+
+ 
+
+Example 1:
+
+Input: nums = [-1,2,-3,3]
+Output: 3
+Explanation: 3 is the only valid k we can find in the array.
+Example 2:
+
+Input: nums = [-1,10,6,7,-7,1]
+Output: 7
+Explanation: Both 1 and 7 have their corresponding negative values in the array. 7 has a larger value.
+Example 3:
+
+Input: nums = [-10,8,6,7,-2,-3]
+Output: -1
+Explanation: There is no a single valid k, we return -1.
+ 
+
+Constraints:
+
+1 <= nums.length <= 1000
+-1000 <= nums[i] <= 1000
+nums[i] != 0
+solution:
+class Solution:
+    def findMaxK(self, nums: list[int]) -> int:
+        s = set(nums)
+        return max((k for k in s if k > 0 and -k in s), default=-1)
+
+4. 977. Squares of a Sorted Array
+Easy
+Topics
+premium lock icon
+Companies
+Given an integer array nums sorted in non-decreasing order, return an array of the squares of each number sorted in non-decreasing order.
+
+ 
+
+Example 1:
+
+Input: nums = [-4,-1,0,3,10]
+Output: [0,1,9,16,100]
+Explanation: After squaring, the array becomes [16,1,0,9,100].
+After sorting, it becomes [0,1,9,16,100].
+Example 2:
+
+Input: nums = [-7,-3,2,3,11]
+Output: [4,9,9,49,121]
+ 
+
+Constraints:
+
+1 <= nums.length <= 104
+-104 <= nums[i] <= 104
+nums is sorted in non-decreasing order.
+ 
+
+Follow up: Squaring each element and sorting the new array is very trivial, could you find an O(n) solution using a different approach?
+solution:
+class Solution:
+    def sortedSquares(self, nums: list[int]) -> list[int]:
+        return sorted(num*num for num in nums)
+
+5. 1403. Minimum Subsequence in Non-Increasing Order
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given the array nums, obtain a subsequence of the array whose sum of elements is strictly greater than the sum of the non included elements in such subsequence. 
+
+If there are multiple solutions, return the subsequence with minimum size and if there still exist multiple solutions, return the subsequence with the maximum total sum of all its elements. A subsequence of an array can be obtained by erasing some (possibly zero) elements from the array. 
+
+Note that the solution with the given constraints is guaranteed to be unique. Also return the answer sorted in non-increasing order.
+
+ 
+
+Example 1:
+
+Input: nums = [4,3,10,9,8]
+Output: [10,9] 
+Explanation: The subsequences [10,9] and [10,8] are minimal such that the sum of their elements is strictly greater than the sum of elements not included. However, the subsequence [10,9] has the maximum total sum of its elements. 
+Example 2:
+
+Input: nums = [4,4,7,6,7]
+Output: [7,7,6] 
+Explanation: The subsequence [7,7] has the sum of its elements equal to 14 which is not strictly greater than the sum of elements not included (14 = 4 + 4 + 6). Therefore, the subsequence [7,6,7] is the minimal satisfying the conditions. Note the subsequence has to be returned in non-increasing order.  
+ 
+
+Constraints:
+
+1 <= nums.length <= 500
+1 <= nums[i] <= 100
+solution:
+from itertools import accumulate
+
+class Solution:
+    def minSubsequence(self, nums: list[int]) -> list[int]:
+        nums.sort(reverse=True)
+        total = sum(nums)
+        k = next(i for i, s in enumerate(accumulate(nums), 1) if s > total - s)
+        return nums[:k]
+
+l = 5

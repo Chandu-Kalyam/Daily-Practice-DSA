@@ -1,0 +1,274 @@
+Leetcode:
+1. 2057. Smallest Index With Equal Value
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given a 0-indexed integer array nums, return the smallest index i of nums such that i mod 10 == nums[i], or -1 if such index does not exist.
+
+x mod y denotes the remainder when x is divided by y.
+
+ 
+
+Example 1:
+
+Input: nums = [0,1,2]
+Output: 0
+Explanation: 
+i=0: 0 mod 10 = 0 == nums[0].
+i=1: 1 mod 10 = 1 == nums[1].
+i=2: 2 mod 10 = 2 == nums[2].
+All indices have i mod 10 == nums[i], so we return the smallest index 0.
+Example 2:
+
+Input: nums = [4,3,2,1]
+Output: 2
+Explanation: 
+i=0: 0 mod 10 = 0 != nums[0].
+i=1: 1 mod 10 = 1 != nums[1].
+i=2: 2 mod 10 = 2 == nums[2].
+i=3: 3 mod 10 = 3 != nums[3].
+2 is the only index which has i mod 10 == nums[i].
+Example 3:
+
+Input: nums = [1,2,3,4,5,6,7,8,9,0]
+Output: -1
+Explanation: No index satisfies i mod 10 == nums[i].
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+0 <= nums[i] <= 9
+solution:
+class Solution:
+    def smallestEqual(self, nums: list[int]) -> int:
+        for index, num in enumerate(nums):
+            if index % 10 == num:
+                return index
+        return -1
+
+
+2. 1217. Minimum Cost to Move Chips to The Same Position
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+We have n chips, where the position of the ith chip is position[i].
+
+We need to move all the chips to the same position. In one step, we can change the position of the ith chip from position[i] to:
+
+position[i] + 2 or position[i] - 2 with cost = 0.
+position[i] + 1 or position[i] - 1 with cost = 1.
+Return the minimum cost needed to move all the chips to the same position.
+
+ 
+
+Example 1:
+
+
+Input: position = [1,2,3]
+Output: 1
+Explanation: First step: Move the chip at position 3 to position 1 with cost = 0.
+Second step: Move the chip at position 2 to position 1 with cost = 1.
+Total cost is 1.
+Example 2:
+
+
+Input: position = [2,2,2,3,3]
+Output: 2
+Explanation: We can move the two chips at position  3 to position 2. Each move has cost = 1. The total cost = 2.
+Example 3:
+
+Input: position = [1,1000000000]
+Output: 1
+ 
+
+Constraints:
+
+1 <= position.length <= 100
+1 <= position[i] <= 10^9
+solution:
+class Solution:
+    def minCostToMoveChips(self, position: list[int]) -> int:
+        even = sum(1 for x in position if x & 1 == 0)
+        odd = len(position) - even
+        return min(even, odd)
+
+3. 
+Code
+Testcase
+Testcase
+Test Result
+2848. Points That Intersect With Cars
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 0-indexed 2D integer array nums representing the coordinates of the cars parking on a number line. For any index i, nums[i] = [starti, endi] where starti is the starting point of the ith car and endi is the ending point of the ith car.
+
+Return the number of integer points on the line that are covered with any part of a car.
+
+ 
+
+Example 1:
+
+Input: nums = [[3,6],[1,5],[4,7]]
+Output: 7
+Explanation: All the points from 1 to 7 intersect at least one car, therefore the answer would be 7.
+Example 2:
+
+Input: nums = [[1,3],[5,8]]
+Output: 7
+Explanation: Points intersecting at least one car are 1, 2, 3, 5, 6, 7, 8. There are a total of 7 points, therefore the answer would be 7.
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+nums[i].length == 2
+1 <= starti <= endi <= 100
+solution:
+class Solution:
+    def numberOfPoints(self, nums: list[list[int]]) -> int:
+        points = set()
+        for start, end in nums:
+            for p in range(start, end + 1):
+                points.add(p)
+        return len(points)
+
+4. 3740. Minimum Distance Between Three Equal Elements I
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer array nums.
+
+A tuple (i, j, k) of 3 distinct indices is good if nums[i] == nums[j] == nums[k].
+
+The distance of a good tuple is abs(i - j) + abs(j - k) + abs(k - i), where abs(x) denotes the absolute value of x.
+
+Return an integer denoting the minimum possible distance of a good tuple. If no good tuples exist, return -1.
+
+ 
+
+Example 1:
+
+Input: nums = [1,2,1,1,3]
+
+Output: 6
+
+Explanation:
+
+The minimum distance is achieved by the good tuple (0, 2, 3).
+
+(0, 2, 3) is a good tuple because nums[0] == nums[2] == nums[3] == 1. Its distance is abs(0 - 2) + abs(2 - 3) + abs(3 - 0) = 2 + 1 + 3 = 6.
+
+Example 2:
+
+Input: nums = [1,1,2,3,2,1,2]
+
+Output: 8
+
+Explanation:
+
+The minimum distance is achieved by the good tuple (2, 4, 6).
+
+(2, 4, 6) is a good tuple because nums[2] == nums[4] == nums[6] == 2. Its distance is abs(2 - 4) + abs(4 - 6) + abs(6 - 2) = 2 + 2 + 4 = 8.
+
+Example 3:
+
+Input: nums = [1]
+
+Output: -1
+
+Explanation:
+
+There are no good tuples. Therefore, the answer is -1.
+
+ 
+
+Constraints:
+
+1 <= n == nums.length <= 100
+1 <= nums[i] <= n
+solution:
+class Solution:
+    def minimumDistance(self, nums: list[int]) -> int:
+        last_two = {}
+        best = float('inf')
+        for i, v in enumerate(nums):
+            if v in last_two and last_two[v][0] is not None:
+                best = min(best, 2 * (i - last_two[v][0]))
+            last_two[v] = (last_two[v][1] if v in last_two else None, i)
+        return -1 if best == float('inf') else best
+
+5. 3861. Minimum Capacity Box
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer array capacity, where capacity[i] represents the capacity of the ith box, and an integer itemSize representing the size of an item.
+
+The ith box can store the item if capacity[i] >= itemSize.
+
+Return an integer denoting the index of the box with the minimum capacity that can store the item. If multiple such boxes exist, return the smallest index.
+
+If no box can store the item, return -1.
+
+ 
+
+Example 1:
+
+Input: capacity = [1,5,3,7], itemSize = 3
+
+Output: 2
+
+Explanation:
+
+The box at index 2 has a capacity of 3, which is the minimum capacity that can store the item. Thus, the answer is 2.
+
+Example 2:
+
+Input: capacity = [3,5,4,3], itemSize = 2
+
+Output: 0
+
+Explanation:
+
+The minimum capacity that can store the item is 3, and it appears at indices 0 and 3. Thus, the answer is 0.
+
+Example 3:
+
+Input: capacity = [4], itemSize = 5
+
+Output: -1
+
+Explanation:
+
+No box has enough capacity to store the item, so the answer is -1.
+
+ 
+
+Constraints:
+
+1 <= capacity.length <= 100
+1 <= capacity[i] <= 100
+1 <= itemSize <= 100
+solution:
+class Solution:
+    def minimumIndex(self, capacity: list[int], itemSize: int) -> int:
+        best_idx = -1
+        best_cap = float('inf')
+        for i, cap in enumerate(capacity):
+            if cap >= itemSize and cap < best_cap:
+                best_cap = cap
+                best_idx = i
+        return best_idx
+
+l = 5

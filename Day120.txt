@@ -1,0 +1,262 @@
+Leetcode:
+1. 2022. Convert 1D Array Into 2D Array
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 0-indexed 1-dimensional (1D) integer array original, and two integers, m and n. You are tasked with creating a 2-dimensional (2D) array with  m rows and n columns using all the elements from original.
+
+The elements from indices 0 to n - 1 (inclusive) of original should form the first row of the constructed 2D array, the elements from indices n to 2 * n - 1 (inclusive) should form the second row of the constructed 2D array, and so on.
+
+Return an m x n 2D array constructed according to the above procedure, or an empty 2D array if it is impossible.
+
+ 
+
+Example 1:
+
+
+Input: original = [1,2,3,4], m = 2, n = 2
+Output: [[1,2],[3,4]]
+Explanation: The constructed 2D array should contain 2 rows and 2 columns.
+The first group of n=2 elements in original, [1,2], becomes the first row in the constructed 2D array.
+The second group of n=2 elements in original, [3,4], becomes the second row in the constructed 2D array.
+Example 2:
+
+Input: original = [1,2,3], m = 1, n = 3
+Output: [[1,2,3]]
+Explanation: The constructed 2D array should contain 1 row and 3 columns.
+Put all three elements in original into the first row of the constructed 2D array.
+Example 3:
+
+Input: original = [1,2], m = 1, n = 1
+Output: []
+Explanation: There are 2 elements in original.
+It is impossible to fit 2 elements in a 1x1 2D array, so return an empty 2D array.
+ 
+
+Constraints:
+
+1 <= original.length <= 5 * 104
+1 <= original[i] <= 105
+1 <= m, n <= 4 * 104
+solution:
+class Solution:
+    def construct2DArray(self, original: list[int], m: int, n: int) -> list[list[int]]:
+        if m * n != len(original):
+            return []
+        return [original[i * n : (i + 1) * n] for i in range(m)]
+
+2. 1619. Mean of Array After Removing Some Elements
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an integer array arr, return the mean of the remaining integers after removing the smallest 5% and the largest 5% of the elements.
+
+Answers within 10-5 of the actual answer will be considered accepted.
+
+ 
+
+Example 1:
+
+Input: arr = [1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3]
+Output: 2.00000
+Explanation: After erasing the minimum and the maximum values of this array, all elements are equal to 2, so the mean is 2.
+Example 2:
+
+Input: arr = [6,2,7,5,1,2,0,3,10,2,5,0,5,5,0,8,7,6,8,0]
+Output: 4.00000
+Example 3:
+
+Input: arr = [6,0,7,0,7,5,7,8,3,4,0,7,8,1,6,8,1,1,2,4,8,1,9,5,4,3,8,5,10,8,6,6,1,0,6,10,8,2,3,4]
+Output: 4.77778
+ 
+
+Constraints:
+
+20 <= arr.length <= 1000
+arr.length is a multiple of 20.
+0 <= arr[i] <= 105
+solution:
+class Solution:
+    def trimMean(self, arr: list[int]) -> float:
+        arr.sort()
+        n = len(arr)
+        k = n // 20
+        trimmed = arr[k : n - k]
+        return sum(trimmed) / len(trimmed)
+
+3. 999. Available Captures for Rook
+Easy
+Topics
+premium lock icon
+Companies
+You are given an 8 x 8 matrix representing a chessboard. There is exactly one white rook represented by 'R', some number of white bishops 'B', and some number of black pawns 'p'. Empty squares are represented by '.'.
+
+A rook can move any number of squares horizontally or vertically (up, down, left, right) until it reaches another piece or the edge of the board. A rook is attacking a pawn if it can move to the pawn's square in one move.
+
+Note: A rook cannot move through other pieces, such as bishops or pawns. This means a rook cannot attack a pawn if there is another piece blocking the path.
+
+Return the number of pawns the white rook is attacking.
+
+ 
+
+Example 1:
+
+
+Input: board = [[".",".",".",".",".",".",".","."],[".",".",".","p",".",".",".","."],[".",".",".","R",".",".",".","p"],[".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".","."],[".",".",".","p",".",".",".","."],[".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".","."]]
+
+Output: 3
+
+Explanation:
+
+In this example, the rook is attacking all the pawns.
+
+Example 2:
+
+
+Input: board = [[".",".",".",".",".",".","."],[".","p","p","p","p","p",".","."],[".","p","p","B","p","p",".","."],[".","p","B","R","B","p",".","."],[".","p","p","B","p","p",".","."],[".","p","p","p","p","p",".","."],[".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".","."]]
+
+Output: 0
+
+Explanation:
+
+The bishops are blocking the rook from attacking any of the pawns.
+
+Example 3:
+
+
+Input: board = [[".",".",".",".",".",".",".","."],[".",".",".","p",".",".",".","."],[".",".",".","p",".",".",".","."],["p","p",".","R",".","p","B","."],[".",".",".",".",".",".",".","."],[".",".",".","B",".",".",".","."],[".",".",".","p",".",".",".","."],[".",".",".",".",".",".",".","."]]
+
+Output: 3
+
+Explanation:
+
+The rook is attacking the pawns at positions b5, d6, and f5.
+
+ 
+
+Constraints:
+
+board.length == 8
+board[i].length == 8
+board[i][j] is either 'R', '.', 'B', or 'p'
+There is exactly one cell with board[i][j] == 'R'
+solution:
+class Solution:
+    def numRookCaptures(self, board: list[list[str]]) -> int:
+        # Find the rook
+        for i, row in enumerate(board):
+            if 'R' in row:
+                ri, rj = i, row.index('R')
+                break
+
+        count = 0
+        # Four directions
+        for di, dj in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+            i, j = ri + di, rj + dj
+            while 0 <= i < 8 and 0 <= j < 8:
+                if board[i][j] == 'p':
+                    count += 1
+                    break
+                if board[i][j] == 'B':
+                    break
+                i += di
+                j += dj
+
+        return count
+
+4. 3745. Maximize Expression of Three Elements
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer array nums.
+
+Choose three elements a, b, and c from nums at distinct indices such that the value of the expression a + b - c is maximized.
+
+Return an integer denoting the maximum possible value of this expression.
+
+ 
+
+Example 1:
+
+Input: nums = [1,4,2,5]
+
+Output: 8
+
+Explanation:
+
+We can choose a = 4, b = 5, and c = 1. The expression value is 4 + 5 - 1 = 8, which is the maximum possible.
+
+Example 2:
+
+Input: nums = [-2,0,5,-2,4]
+
+Output: 11
+
+Explanation:
+
+We can choose a = 5, b = 4, and c = -2. The expression value is 5 + 4 - (-2) = 11, which is the maximum possible.
+
+ 
+
+Constraints:
+
+3 <= nums.length <= 100
+-100 <= nums[i] <= 100
+solution:
+class Solution:
+    def maximizeExpressionOfThree(self, nums: List[int]) -> int:
+        order = sorted(range(len(nums)), key=lambda i: -nums[i])
+        best = float('-inf')
+        for i in range(len(nums)):
+            top = [j for j in order if j != i][:2]
+            best = max(best, nums[top[0]] + nums[top[1]] - nums[i])
+        return best
+
+5. 812. Largest Triangle Area
+Easy
+Topics
+premium lock icon
+Companies
+Given an array of points on the X-Y plane points where points[i] = [xi, yi], return the area of the largest triangle that can be formed by any three different points. Answers within 10-5 of the actual answer will be accepted.
+
+ 
+
+Example 1:
+
+
+Input: points = [[0,0],[0,1],[1,0],[0,2],[2,0]]
+Output: 2.00000
+Explanation: The five points are shown in the above figure. The red triangle is the largest.
+Example 2:
+
+Input: points = [[1,0],[0,0],[0,1]]
+Output: 0.50000
+ 
+
+Constraints:
+
+3 <= points.length <= 50
+-50 <= xi, yi <= 50
+All the given points are unique.
+solution:
+from itertools import combinations
+
+class Solution:
+    def largestTriangleArea(self, points: list[list[int]]) -> float:
+        def area(p, q, r):
+            return abs(
+                p[0] * (q[1] - r[1]) +
+                q[0] * (r[1] - p[1]) +
+                r[0] * (p[1] - q[1])
+            ) / 2
+
+        return max(area(*triple) for triple in combinations(points, 3))
+
+l = 5
+

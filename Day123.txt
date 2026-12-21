@@ -1,0 +1,273 @@
+Leetcode:
+1. 4148. Total Character Score
+Easy
+premium lock icon
+Companies
+Hint
+You are given two strings word and chars, and an integer array limits of the same length as chars.
+
+For each index i, the first limits[i] occurrences of chars[i] in word each earn 1 point.
+
+Any further occurrences of chars[i] earn 0 points. Characters of word that are not in chars also earn 0 points.
+
+Return the total score of word, which is the sum of the points earned by all its characters.
+
+ 
+
+Example 1:
+
+Input: word = "aabbc", chars = "abc", limits = [2,1,3]
+
+Output: 4
+
+Explanation:
+
+Both occurrences of 'a' earn 1 point each.
+The first occurrence of 'b' earns 1 point, and the second earns 0 points.
+The only occurrence of 'c' earns 1 point.
+Therefore, the total score is 2 + 1 + 1 = 4.
+
+Example 2:
+
+Input: word = "aba", chars = "abc", limits = [1,2,5]
+
+Output: 2
+
+Explanation:
+
+The first occurrence of 'a' earns 1 point, and the second earns 0 points.
+The only occurrence of 'b' earns 1 point.
+'c' does not appear in word, so it earns 0 points.
+Therefore, the total score is 1 + 1 + 0 = 2.
+
+Example 3:
+
+Input: word = "leetcode", chars = "etc", limits = [2,1,2]
+
+Output: 4
+
+Explanation:
+
+The first 2 occurrences of 'e' earn 1 point each, and the third earns 0 points.
+The only occurrence of 't' earns 1 point.
+The only occurrence of 'c' earns 1 point.
+The remaining characters ('l', 'o', 'd') are not in chars, so they earn 0 points.
+Therefore, the total score is 2 + 1 + 1 = 4.
+
+ 
+
+Constraints:
+
+1 <= word.length <= 100
+1 <= chars.length == limits.length <= 26
+1 <= limits[i] <= 100
+word and chars consist of lowercase English letters.
+All characters in chars are unique.
+solution:
+class Solution:
+    def totalCharacterScore(self, word: str, chars: str, limits: List[int]) -> int:
+        char_limit = dict(zip(chars, limits))
+        counts = Counter(word)
+        return sum(min(counts[ch], char_limit[ch]) for ch in char_limit)
+
+2. 3379. Transformed Array
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer array nums that represents a circular array. Your task is to create a new array result of the same size, following these rules:
+
+For each index i (where 0 <= i < nums.length), perform the following independent actions:
+If nums[i] > 0: Start at index i and move nums[i] steps to the right in the circular array. Set result[i] to the value at the index where you land.
+If nums[i] < 0: Start at index i and move abs(nums[i]) steps to the left in the circular array. Set result[i] to the value at the index where you land.
+If nums[i] == 0: Set result[i] to nums[i].
+Return the new array result.
+
+Note: Since nums is circular, moving past the last element wraps around to the beginning, and moving before the first element wraps back to the end.
+
+ 
+
+Example 1:
+
+Input: nums = [3,-2,1,1]
+
+Output: [1,1,1,3]
+
+Explanation:
+
+For nums[0] that is equal to 3, If we move 3 steps to right, we reach nums[3]. So result[0] should be 1.
+For nums[1] that is equal to -2, If we move 2 steps to left, we reach nums[3]. So result[1] should be 1.
+For nums[2] that is equal to 1, If we move 1 step to right, we reach nums[3]. So result[2] should be 1.
+For nums[3] that is equal to 1, If we move 1 step to right, we reach nums[0]. So result[3] should be 3.
+Example 2:
+
+Input: nums = [-1,4,-1]
+
+Output: [-1,-1,4]
+
+Explanation:
+
+For nums[0] that is equal to -1, If we move 1 step to left, we reach nums[2]. So result[0] should be -1.
+For nums[1] that is equal to 4, If we move 4 steps to right, we reach nums[2]. So result[1] should be -1.
+For nums[2] that is equal to -1, If we move 1 step to left, we reach nums[1]. So result[2] should be 4.
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+-100 <= nums[i] <= 100
+solution:
+class Solution:
+    def constructTransformedArray(self, nums: List[int]) -> List[int]:
+        n = len(nums)
+        return [nums[(i + nums[i]) % n] for i in range(n)]
+
+3. 3477. Fruits Into Baskets II
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given two arrays of integers, fruits and baskets, each of length n, where fruits[i] represents the quantity of the ith type of fruit, and baskets[j] represents the capacity of the jth basket.
+
+From left to right, place the fruits according to these rules:
+
+Each fruit type must be placed in the leftmost available basket with a capacity greater than or equal to the quantity of that fruit type.
+Each basket can hold only one type of fruit.
+If a fruit type cannot be placed in any basket, it remains unplaced.
+Return the number of fruit types that remain unplaced after all possible allocations are made.
+
+ 
+
+Example 1:
+
+Input: fruits = [4,2,5], baskets = [3,5,4]
+
+Output: 1
+
+Explanation:
+
+fruits[0] = 4 is placed in baskets[1] = 5.
+fruits[1] = 2 is placed in baskets[0] = 3.
+fruits[2] = 5 cannot be placed in baskets[2] = 4.
+Since one fruit type remains unplaced, we return 1.
+
+Example 2:
+
+Input: fruits = [3,6,1], baskets = [6,4,7]
+
+Output: 0
+
+Explanation:
+
+fruits[0] = 3 is placed in baskets[0] = 6.
+fruits[1] = 6 cannot be placed in baskets[1] = 4 (insufficient capacity) but can be placed in the next available basket, baskets[2] = 7.
+fruits[2] = 1 is placed in baskets[1] = 4.
+Since all fruits are successfully placed, we return 0.
+
+ 
+
+Constraints:
+
+n == fruits.length == baskets.length
+1 <= n <= 100
+1 <= fruits[i], baskets[i] <= 1000
+solution:
+class Solution:
+    def numOfUnplacedFruits(self, fruits: List[int], baskets: List[int]) -> int:
+        for i in fruits:
+            for j in baskets:
+                if j>=i:
+                    baskets.remove(j)
+                    break
+        return len(baskets)
+
+4. 922. Sort Array By Parity II
+Easy
+Topics
+premium lock icon
+Companies
+Given an array of integers nums, half of the integers in nums are odd, and the other half are even.
+
+Sort the array so that whenever nums[i] is odd, i is odd, and whenever nums[i] is even, i is even.
+
+Return any answer array that satisfies this condition.
+
+ 
+
+Example 1:
+
+Input: nums = [4,2,5,7]
+Output: [4,5,2,7]
+Explanation: [4,7,2,5], [2,5,4,7], [2,7,4,5] would also have been accepted.
+Example 2:
+
+Input: nums = [2,3]
+Output: [2,3]
+ 
+
+Constraints:
+
+2 <= nums.length <= 2 * 104
+nums.length is even.
+Half of the integers in nums are even.
+0 <= nums[i] <= 1000
+ 
+
+Follow Up: Could you solve it in-place?
+sollution:
+class Solution:
+    def sortArrayByParityII(self, nums: list[int]) -> list[int]:
+        even = [num for num in nums if num & 1 == 0]
+        odd = [num for num in nums if num & 1 == 1]
+        return [x for pair in zip(even,odd) for x in pair]
+
+5. 661. Image Smoother
+Easy
+Topics
+premium lock icon
+Companies
+An image smoother is a filter of the size 3 x 3 that can be applied to each cell of an image by rounding down the average of the cell and the eight surrounding cells (i.e., the average of the nine cells in the blue smoother). If one or more of the surrounding cells of a cell is not present, we do not consider it in the average (i.e., the average of the four cells in the red smoother).
+
+
+Given an m x n integer matrix img representing the grayscale of an image, return the image after applying the smoother on each cell of it.
+
+ 
+
+Example 1:
+
+
+Input: img = [[1,1,1],[1,0,1],[1,1,1]]
+Output: [[0,0,0],[0,0,0],[0,0,0]]
+Explanation:
+For the points (0,0), (0,2), (2,0), (2,2): floor(3/4) = floor(0.75) = 0
+For the points (0,1), (1,0), (1,2), (2,1): floor(5/6) = floor(0.83333333) = 0
+For the point (1,1): floor(8/9) = floor(0.88888889) = 0
+Example 2:
+
+
+Input: img = [[100,200,100],[200,50,200],[100,200,100]]
+Output: [[137,141,137],[141,138,141],[137,141,137]]
+Explanation:
+For the points (0,0), (0,2), (2,0), (2,2): floor((100+200+200+50)/4) = floor(137.5) = 137
+For the points (0,1), (1,0), (1,2), (2,1): floor((200+200+50+200+100+100)/6) = floor(141.666667) = 141
+For the point (1,1): floor((50+200+200+200+200+100+100+100+100)/9) = floor(138.888889) = 138
+ 
+
+Constraints:
+
+m == img.length
+n == img[i].length
+1 <= m, n <= 200
+0 <= img[i][j] <= 255
+solution:
+class Solution:
+    def imageSmoother(self, img: List[List[int]]) -> List[List[int]]:
+        m, n = len(img), len(img[0])
+        R, C = range(m), range(n)
+        def nb(i, j):
+            return [img[a][b] for a in R if abs(a-i) < 2 for b in C if abs(b-j) < 2]
+        return [[sum(nb(i,j)) // len(nb(i,j)) for j in C] for i in R]
+
+l = 5

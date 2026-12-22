@@ -1,0 +1,242 @@
+Leetcode:
+1. 766. Toeplitz Matrix
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an m x n matrix, return true if the matrix is Toeplitz. Otherwise, return false.
+
+A matrix is Toeplitz if every diagonal from top-left to bottom-right has the same elements.
+
+ 
+
+Example 1:
+
+
+Input: matrix = [[1,2,3,4],[5,1,2,3],[9,5,1,2]]
+Output: true
+Explanation:
+In the above grid, the diagonals are:
+"[9]", "[5, 5]", "[1, 1, 1]", "[2, 2, 2]", "[3, 3]", "[4]".
+In each diagonal all elements are the same, so the answer is True.
+Example 2:
+
+
+Input: matrix = [[1,2],[2,2]]
+Output: false
+Explanation:
+The diagonal "[1, 2]" has different elements.
+ 
+
+Constraints:
+
+m == matrix.length
+n == matrix[i].length
+1 <= m, n <= 20
+0 <= matrix[i][j] <= 99
+ 
+
+Follow up:
+
+What if the matrix is stored on disk, and the memory is limited such that you can only load at most one row of the matrix into the memory at once?
+What if the matrix is so large that you can only load up a partial row into the memory at on
+solution:
+class Solution:
+    def isToeplitzMatrix(self, matrix: List[List[int]]) -> bool:
+        return all(r1[:-1] == r2[1:] for r1, r2 in zip(matrix, matrix[1:]))
+
+2. 2303. Calculate Amount Paid in Taxes
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 0-indexed 2D integer array brackets where brackets[i] = [upperi, percenti] means that the ith tax bracket has an upper bound of upperi and is taxed at a rate of percenti. The brackets are sorted by upper bound (i.e. upperi-1 < upperi for 0 < i < brackets.length).
+
+Tax is calculated as follows:
+
+The first upper0 dollars earned are taxed at a rate of percent0.
+The next upper1 - upper0 dollars earned are taxed at a rate of percent1.
+The next upper2 - upper1 dollars earned are taxed at a rate of percent2.
+And so on.
+You are given an integer income representing the amount of money you earned. Return the amount of money that you have to pay in taxes. Answers within 10-5 of the actual answer will be accepted.
+
+ 
+
+Example 1:
+
+Input: brackets = [[3,50],[7,10],[12,25]], income = 10
+Output: 2.65000
+Explanation:
+Based on your income, you have 3 dollars in the 1st tax bracket, 4 dollars in the 2nd tax bracket, and 3 dollars in the 3rd tax bracket.
+The tax rate for the three tax brackets is 50%, 10%, and 25%, respectively.
+In total, you pay $3 * 50% + $4 * 10% + $3 * 25% = $2.65 in taxes.
+Example 2:
+
+Input: brackets = [[1,0],[4,25],[5,50]], income = 2
+Output: 0.25000
+Explanation:
+Based on your income, you have 1 dollar in the 1st tax bracket and 1 dollar in the 2nd tax bracket.
+The tax rate for the two tax brackets is 0% and 25%, respectively.
+In total, you pay $1 * 0% + $1 * 25% = $0.25 in taxes.
+Example 3:
+
+Input: brackets = [[2,50]], income = 0
+Output: 0.00000
+Explanation:
+You have no income to tax, so you have to pay a total of $0 in taxes.
+ 
+
+Constraints:
+
+1 <= brackets.length <= 100
+1 <= upperi <= 1000
+0 <= percenti <= 100
+0 <= income <= 1000
+upperi is sorted in ascending order.
+All the values of upperi are unique.
+The upper bound of the last tax bracket is greater than or equal to income.
+solution:
+class Solution:
+    def calculateTax(self, brackets: List[List[int]], income: int) -> float:
+        uppers = [b[0] for b in brackets]
+        prevs = [0] + uppers[:-1]
+        return sum(
+            max(0, min(income, u) - p) * r
+            for p, u, r in zip(prevs, uppers, (b[1] for b in brackets))
+        ) / 100
+
+
+3. 3033. Modify the Matrix
+Easy
+Topics
+premium lock icon
+Companies
+Given a 0-indexed m x n integer matrix matrix, create a new 0-indexed matrix called answer. Make answer equal to matrix, then replace each element with the value -1 with the maximum element in its respective column.
+
+Return the matrix answer.
+
+ 
+
+Example 1:
+
+
+Input: matrix = [[1,2,-1],[4,-1,6],[7,8,9]]
+Output: [[1,2,9],[4,8,6],[7,8,9]]
+Explanation: The diagram above shows the elements that are changed (in blue).
+- We replace the value in the cell [1][1] with the maximum value in the column 1, that is 8.
+- We replace the value in the cell [0][2] with the maximum value in the column 2, that is 9.
+Example 2:
+
+
+Input: matrix = [[3,-1],[5,2]]
+Output: [[3,2],[5,2]]
+Explanation: The diagram above shows the elements that are changed (in blue).
+ 
+
+Constraints:
+
+m == matrix.length
+n == matrix[i].length
+2 <= m, n <= 50
+-1 <= matrix[i][j] <= 100
+The input is generated such that each column contains at least one non-negative integer.
+solution:
+class Solution:
+    def modifiedMatrix(self, matrix: List[List[int]]) -> List[List[int]]:
+        col_max = [max(col) for col in zip(*matrix)]
+        return [
+            [col_max[j] if v == -1 else v for j, v in enumerate(row)]
+            for row in matrix
+        ]
+
+4. 3206. Alternating Groups I
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+There is a circle of red and blue tiles. You are given an array of integers colors. The color of tile i is represented by colors[i]:
+
+colors[i] == 0 means that tile i is red.
+colors[i] == 1 means that tile i is blue.
+Every 3 contiguous tiles in the circle with alternating colors (the middle tile has a different color from its left and right tiles) is called an alternating group.
+
+Return the number of alternating groups.
+
+Note that since colors represents a circle, the first and the last tiles are considered to be next to each other.
+
+ 
+
+Example 1:
+
+Input: colors = [1,1,1]
+
+Output: 0
+
+Explanation:
+
+
+
+Example 2:
+
+Input: colors = [0,1,0,0,1]
+
+Output: 3
+
+Explanation:
+
+
+
+Alternating groups:
+Constraints:
+
+3 <= colors.length <= 100
+0 <= colors[i] <= 1
+solution:
+class Solution:
+    def numberOfAlternatingGroups(self, colors: List[int]) -> int:
+        c = colors + colors[:2]
+        return sum(c[i] != c[i+1] != c[i+2] for i in range(len(colors)))
+
+5. 1550. Three Consecutive Odds
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an integer array arr, return true if there are three consecutive odd numbers in the array. Otherwise, return false.
+ 
+
+Example 1:
+
+Input: arr = [2,6,4,1]
+Output: false
+Explanation: There are no three consecutive odds.
+Example 2:
+
+Input: arr = [1,2,34,3,4,5,7,23,12]
+Output: true
+Explanation: [5,7,23] are three consecutive odds.
+ 
+
+Constraints:
+
+1 <= arr.length <= 1000
+1 <= arr[i] <= 1000
+solution:
+class Solution:
+    def threeConsecutiveOdds(self, arr: list[int]) -> bool:
+        count = 0
+        for num in arr:
+            if num & 1:
+                count += 1
+                if count == 3:
+                    return True
+            else:
+                count = 0
+        return False
+
+
+l = 5

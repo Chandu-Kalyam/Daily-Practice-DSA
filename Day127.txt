@@ -1,0 +1,244 @@
+Leetcode:
+1. 705. Design HashSet
+Easy
+Topics
+premium lock icon
+Companies
+Design a HashSet without using any built-in hash table libraries.
+
+Implement MyHashSet class:
+
+void add(key) Inserts the value key into the HashSet.
+bool contains(key) Returns whether the value key exists in the HashSet or not.
+void remove(key) Removes the value key in the HashSet. If key does not exist in the HashSet, do nothing.
+ 
+
+Example 1:
+
+Input
+["MyHashSet", "add", "add", "contains", "contains", "add", "contains", "remove", "contains"]
+[[], [1], [2], [1], [3], [2], [2], [2], [2]]
+Output
+[null, null, null, true, false, null, true, null, false]
+
+Explanation
+MyHashSet myHashSet = new MyHashSet();
+myHashSet.add(1);      // set = [1]
+myHashSet.add(2);      // set = [1, 2]
+myHashSet.contains(1); // return True
+myHashSet.contains(3); // return False, (not found)
+myHashSet.add(2);      // set = [1, 2]
+myHashSet.contains(2); // return True
+myHashSet.remove(2);   // set = [1]
+myHashSet.contains(2); // return False, (already removed)
+ 
+
+Constraints:
+
+0 <= key <= 106
+At most 104 calls will be made to add, remove, and contains.
+solution:
+class MyHashSet:
+    def __init__(self):
+        self.data = bytearray(10**6 + 1)
+
+    def add(self, key: int) -> None:
+        self.data[key] = 1
+
+    def remove(self, key: int) -> None:
+        self.data[key] = 0
+
+    def contains(self, key: int) -> bool:
+        return bool(self.data[key])
+
+
+# Your MyHashSet object will be instantiated and called as such:
+# obj = MyHashSet()
+# obj.add(key)
+# obj.remove(key)
+# param_3 = obj.contains(key)
+
+2. 119. Pascal's Triangle II
+Easy
+Topics
+premium lock icon
+Companies
+Given an integer rowIndex, return the rowIndexth (0-indexed) row of the Pascal's triangle.
+
+In Pascal's triangle, each number is the sum of the two numbers directly above it as shown:
+
+
+ 
+
+Example 1:
+
+Input: rowIndex = 3
+Output: [1,3,3,1]
+Example 2:
+
+Input: rowIndex = 0
+Output: [1]
+Example 3:
+
+Input: rowIndex = 1
+Output: [1,1]
+ 
+
+Constraints:
+
+0 <= rowIndex <= 33
+ 
+
+Follow up: Could you optimize your algorithm to use only O(rowIndex) extra space?
+
+solution:
+from math import comb
+
+class Solution:
+    def getRow(self, rowIndex: int) -> List[int]:
+        return [comb(rowIndex, k) for k in range(rowIndex + 1)]
+
+3. 2908. Minimum Sum of Mountain Triplets I
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 0-indexed array nums of integers.
+
+A triplet of indices (i, j, k) is a mountain if:
+
+i < j < k
+nums[i] < nums[j] and nums[k] < nums[j]
+Return the minimum possible sum of a mountain triplet of nums. If no such triplet exists, return -1.
+
+ 
+
+Example 1:
+
+Input: nums = [8,6,1,5,3]
+Output: 9
+Explanation: Triplet (2, 3, 4) is a mountain triplet of sum 9 since: 
+- 2 < 3 < 4
+- nums[2] < nums[3] and nums[4] < nums[3]
+And the sum of this triplet is nums[2] + nums[3] + nums[4] = 9. It can be shown that there are no mountain triplets with a sum of less than 9.
+Example 2:
+
+Input: nums = [5,4,8,7,10,2]
+Output: 13
+Explanation: Triplet (1, 3, 5) is a mountain triplet of sum 13 since: 
+- 1 < 3 < 5
+- nums[1] < nums[3] and nums[5] < nums[3]
+And the sum of this triplet is nums[1] + nums[3] + nums[5] = 13. It can be shown that there are no mountain triplets with a sum of less than 13.
+Example 3:
+
+Input: nums = [6,5,4,3,4,5]
+Output: -1
+Explanation: It can be shown that there are no mountain triplets in nums.
+ 
+
+Constraints:
+
+3 <= nums.length <= 50
+1 <= nums[i] <= 50
+solution:
+from itertools import combinations
+
+class Solution:
+    def minimumSum(self, nums: List[int]) -> int:
+        return min(
+            (a + b + c for a, b, c in combinations(nums, 3) if b > a and b > c),
+            default=-1
+        )
+
+4. 2395. Find Subarrays With Equal Sum
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given a 0-indexed integer array nums, determine whether there exist two subarrays of length 2 with equal sum. Note that the two subarrays must begin at different indices.
+
+Return true if these subarrays exist, and false otherwise.
+
+A subarray is a contiguous non-empty sequence of elements within an array.
+
+ 
+
+Example 1:
+
+Input: nums = [4,2,4]
+Output: true
+Explanation: The subarrays with elements [4,2] and [2,4] have the same sum of 6.
+Example 2:
+
+Input: nums = [1,2,3,4,5]
+Output: false
+Explanation: No two subarrays of size 2 have the same sum.
+Example 3:
+
+Input: nums = [0,0,0]
+Output: true
+Explanation: The subarrays [nums[0],nums[1]] and [nums[1],nums[2]] have the same sum of 0. 
+Note that even though the subarrays have the same content, the two subarrays are considered different because they are in different positions in the original array.
+ 
+
+Constraints:
+
+2 <= nums.length <= 1000
+-109 <= nums[i] <= 109
+solution:
+class Solution:
+    def findSubarrays(self, nums: List[int]) -> bool:
+        return len({a + b for a, b in zip(nums, nums[1:])}) < len(nums) - 1
+
+5. 1046. Last Stone Weight
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an array of integers stones where stones[i] is the weight of the ith stone.
+
+We are playing a game with the stones. On each turn, we choose the heaviest two stones and smash them together. Suppose the heaviest two stones have weights x and y with x <= y. The result of this smash is:
+
+If x == y, both stones are destroyed, and
+If x != y, the stone of weight x is destroyed, and the stone of weight y has new weight y - x.
+At the end of the game, there is at most one stone left.
+
+Return the weight of the last remaining stone. If there are no stones left, return 0.
+
+ 
+
+Example 1:
+
+Input: stones = [2,7,4,1,8,1]
+Output: 1
+Explanation: 
+We combine 7 and 8 to get 1 so the array converts to [2,4,1,1,1] then,
+we combine 2 and 4 to get 2 so the array converts to [2,1,1,1] then,
+we combine 2 and 1 to get 1 so the array converts to [1,1,1] then,
+we combine 1 and 1 to get 0 so the array converts to [1] then that's the value of the last stone.
+Example 2:
+
+Input: stones = [1]
+Output: 1
+ 
+
+Constraints:
+
+1 <= stones.length <= 30
+1 <= stones[i] <= 1000
+solution:
+import heapq
+
+class Solution:
+    def lastStoneWeight(self, stones: List[int]) -> int:
+        h = [-s for s in stones]
+        heapq.heapify(h)
+        while len(h) > 1:
+            a, b = -heapq.heappop(h), -heapq.heappop(h)
+            if a != b:
+                heapq.heappush(h, b - a)
+        return -h[0] if h else 0
+l = 5

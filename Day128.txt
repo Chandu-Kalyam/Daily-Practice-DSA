@@ -1,0 +1,298 @@
+Leetcode:
+1. 2900. Longest Unequal Adjacent Groups Subsequence I
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a string array words and a binary array groups both of length n.
+
+A subsequence of words is alternating if for any two consecutive strings in the sequence, their corresponding elements at the same indices in groups are different (that is, there cannot be consecutive 0 or 1).
+
+Your task is to select the longest alternating subsequence from words.
+
+Return the selected subsequence. If there are multiple answers, return any of them.
+
+Note: The elements in words are distinct.
+
+ 
+
+Example 1:
+
+Input: words = ["e","a","b"], groups = [0,0,1]
+
+Output: ["e","b"]
+
+Explanation: A subsequence that can be selected is ["e","b"] because groups[0] != groups[2]. Another subsequence that can be selected is ["a","b"] because groups[1] != groups[2]. It can be demonstrated that the length of the longest subsequence of indices that satisfies the condition is 2.
+
+Example 2:
+
+Input: words = ["a","b","c","d"], groups = [1,0,1,1]
+
+Output: ["a","b","c"]
+
+Explanation: A subsequence that can be selected is ["a","b","c"] because groups[0] != groups[1] and groups[1] != groups[2]. Another subsequence that can be selected is ["a","b","d"] because groups[0] != groups[1] and groups[1] != groups[3]. It can be shown that the length of the longest subsequence of indices that satisfies the condition is 3.
+
+ 
+
+Constraints:
+
+1 <= n == words.length == groups.length <= 100
+1 <= words[i].length <= 10
+groups[i] is either 0 or 1.
+words consists of distinct strings.
+words[i] consists of lowercase English letters.
+solution:
+from typing import List
+
+class Solution:
+    def getLongestSubsequence(self, words: List[str], groups: List[int]) -> List[str]:
+        ans = [words[0]]
+        last = groups[0]
+
+        for w, g in zip(words[1:], groups[1:]):
+            if g != last:
+                ans.append(w)
+                last = g
+
+        return ans
+
+2. 2016. Maximum Difference Between Increasing Elements
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given a 0-indexed integer array nums of size n, find the maximum difference between nums[i] and nums[j] (i.e., nums[j] - nums[i]), such that 0 <= i < j < n and nums[i] < nums[j].
+
+Return the maximum difference. If no such i and j exists, return -1.
+
+ 
+
+Example 1:
+
+Input: nums = [7,1,5,4]
+Output: 4
+Explanation:
+The maximum difference occurs with i = 1 and j = 2, nums[j] - nums[i] = 5 - 1 = 4.
+Note that with i = 1 and j = 0, the difference nums[j] - nums[i] = 7 - 1 = 6, but i > j, so it is not valid.
+Example 2:
+
+Input: nums = [9,4,3,2]
+Output: -1
+Explanation:
+There is no i and j such that i < j and nums[i] < nums[j].
+Example 3:
+
+Input: nums = [1,5,2,10]
+Output: 9
+Explanation:
+The maximum difference occurs with i = 0 and j = 3, nums[j] - nums[i] = 10 - 1 = 9.
+ 
+
+Constraints:
+
+n == nums.length
+2 <= n <= 1000
+1 <= nums[i] <= 109
+solution:
+from typing import List
+from itertools import accumulate
+
+class Solution:
+    def maximumDifference(self, nums: List[int]) -> int:
+        return max(
+            (x - m for x, m in zip(nums, accumulate(nums, min)) if x > m),
+            default=-1
+        )
+
+3. 3880. Minimum Absolute Difference Between Two Values
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer array nums consisting only of 0, 1, and 2.
+
+A pair of indices (i, j) is called valid if nums[i] == 1 and nums[j] == 2.
+
+Return the minimum absolute difference between i and j among all valid pairs. If no valid pair exists, return -1.
+
+The absolute difference between indices i and j is defined as abs(i - j).
+
+ 
+
+Example 1:
+
+Input: nums = [1,0,0,2,0,1]
+
+Output: 2
+
+Explanation:
+
+The valid pairs are:
+
+(0, 3) which has absolute difference of abs(0 - 3) = 3.
+(5, 3) which has absolute difference of abs(5 - 3) = 2.
+Thus, the answer is 2.
+
+Example 2:
+
+Input: nums = [1,0,1,0]
+
+Output: -1
+
+Explanation:
+
+There are no valid pairs in the array, thus the answer is -1.
+
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+0 <= nums[i] <= 2
+solution:
+from typing import List
+
+class Solution:
+    def minAbsoluteDifference(self, nums: List[int]) -> int:
+        last1 = last2 = -1
+        ans = float("inf")
+
+        for i, x in enumerate(nums):
+            if x == 1:
+                if last2 != -1:
+                    ans = min(ans, i - last2)
+                last1 = i
+            elif x == 2:
+                if last1 != -1:
+                    ans = min(ans, i - last1)
+                last2 = i
+
+        return -1 if ans == float("inf") else ans
+
+4. 3833. Count Dominant Indices
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer array nums of length n.
+
+An element at index i is called dominant if: nums[i] > average(nums[i + 1], nums[i + 2], ..., nums[n - 1])
+
+Your task is to count the number of indices i that are dominant.
+
+The average of a set of numbers is the value obtained by adding all the numbers together and dividing the sum by the total number of numbers.
+
+Note: The rightmost element of any array is not dominant.
+
+ 
+
+Example 1:
+
+Input: nums = [5,4,3]
+
+Output: 2
+
+Explanation:
+
+At index i = 0, the value 5 is dominant as 5 > average(4, 3) = 3.5.
+At index i = 1, the value 4 is dominant over the subarray [3].
+Index i = 2 is not dominant as there are no elements to its right. Thus, the answer is 2.
+Example 2:
+
+Input: nums = [4,1,2]
+
+Output: 1
+
+Explanation:
+
+At index i = 0, the value 4 is dominant over the subarray [1, 2].
+At index i = 1, the value 1 is not dominant.
+Index i = 2 is not dominant as there are no elements to its right. Thus, the answer is 1.
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+1 <= nums[i] <= 100​​​​​​​
+solution:
+from typing import List
+
+class Solution:
+    def dominantIndices(self, nums: List[int]) -> int:
+        ans = 0
+        right_sum = 0
+        right_count = 0
+
+        for x in reversed(nums):
+            if right_count and x * right_count > right_sum:
+                ans += 1
+            right_sum += x
+            right_count += 1
+
+        return ans
+
+5. 
+Code
+Testcase
+Test Result
+1995. Count Special Quadruplets
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given a 0-indexed integer array nums, return the number of distinct quadruplets (a, b, c, d) such that:
+
+nums[a] + nums[b] + nums[c] == nums[d], and
+a < b < c < d
+ 
+
+Example 1:
+
+Input: nums = [1,2,3,6]
+Output: 1
+Explanation: The only quadruplet that satisfies the requirement is (0, 1, 2, 3) because 1 + 2 + 3 == 6.
+Example 2:
+
+Input: nums = [3,3,6,4,5]
+Output: 0
+Explanation: There are no such quadruplets in [3,3,6,4,5].
+Example 3:
+
+Input: nums = [1,1,1,3,5]
+Output: 4
+Explanation: The 4 quadruplets that satisfy the requirement are:
+- (0, 1, 2, 3): 1 + 1 + 1 == 3
+- (0, 1, 3, 4): 1 + 1 + 3 == 5
+- (0, 2, 3, 4): 1 + 1 + 3 == 5
+- (1, 2, 3, 4): 1 + 1 + 3 == 5
+ 
+
+Constraints:
+
+4 <= nums.length <= 50
+1 <= nums[i] <= 100
+
+solution:
+from typing import List
+from collections import Counter
+
+class Solution:
+    def countQuadruplets(self, nums: List[int]) -> int:
+        cnt = Counter()
+        ans = 0
+        n = len(nums)
+
+        for c in range(n):
+            for d in range(c + 1, n):
+                ans += cnt[nums[d] - nums[c]]
+            for a in range(c):
+                cnt[nums[a] + nums[c]] += 1
+
+        return ans
+
+l = 5

@@ -1,0 +1,259 @@
+Leetcode:
+1. 4024. Nearest Available Drone
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 2D integer array drones, where drones[i] = [xi, yi, rangei] represents the x-coordinate, y-coordinate, and travel range of the ith drone.
+
+You are also given an integer array target = [tx, ty], representing the coordinates of the target.
+
+A drone drones[i] can reach the target if the Manhattan distance between its coordinates and the target coordinates is less than or equal to its rangei.
+
+Return the index of the reachable drone with the minimum Manhattan distance to the target. If there is a tie, return the smallest index. If no drone can reach the target, return -1.
+
+ 
+
+Example 1:
+
+Input: drones = [[0,0,8],[2,2,9]], target = [3,4]
+
+Output: 1
+
+Explanation:
+
+The distance between drones[0] and target is |0 - 3| + |0 - 4| = 7, which is within its range of 8.
+The distance between drones[1] and target is |2 - 3| + |2 - 4| = 3, which is within its range of 9.
+Since drones[1] is the nearest drone, the answer is 1.
+Example 2:
+
+Input: drones = [[2,1,5],[4,4,5],[6,6,8]], target = [5,5]
+
+Output: 1
+
+Explanation:
+
+The distance between drones[0] and target is |2 - 5| + |1 - 5| = 7, which is greater than its range of 5.
+The distance between drones[1] and target is |4 - 5| + |4 - 5| = 2, which is within its range of 5.
+The distance between drones[2] and target is |6 - 5| + |6 - 5| = 2, which is within its range of 8.
+Both drones[1] and drones[2] are the nearest drones. Since we should return the smallest index, the answer is 1.
+Example 3:
+
+Input: drones = [[4,4,5]], target = [8,6]
+
+Output: -1
+
+Explanation:
+
+The distance between drones[0] and target is |4 - 8| + |4 - 6| = 6, which is greater than its range of 5.
+No drone can reach the target, so the answer is -1.
+ 
+
+Constraints:
+
+1 <= drones.length <= 100
+drones[i] = [xi, yi, rangei]
+target = [tx, ty]
+-25 <= xi, yi, tx, ty <= 25
+1 <= rangei <= 100
+solution:
+from typing import List
+
+class Solution:
+    def nearestDrone(self, drones: List[List[int]], target: List[int]) -> int:
+        tx, ty = target
+        best_dist = float("inf")
+        ans = -1
+
+        for i, (x, y, r) in enumerate(drones):
+            dist = abs(x - tx) + abs(y - ty)
+            if dist <= r and dist < best_dist:
+                best_dist = dist
+                ans = i
+
+        return ans
+
+2. 485. Max Consecutive Ones
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given a binary array nums, return the maximum number of consecutive 1's in the array.
+
+ 
+
+Example 1:
+
+Input: nums = [1,1,0,1,1,1]
+Output: 3
+Explanation: The first two digits or the last three digits are consecutive 1s. The maximum number of consecutive 1s is 3.
+Example 2:
+
+Input: nums = [1,0,1,1,0,1]
+Output: 2
+ 
+
+Constraints:
+
+1 <= nums.length <= 105
+nums[i] is either 0 or 1.
+solution:
+class Solution:
+    def findMaxConsecutiveOnes(self, nums: list[int]) -> int:
+        best = cur = 0
+        for x in nums:
+            cur = cur + 1 if x else 0
+            best = max(best,cur)
+        return best
+
+3. 1800. Maximum Ascending Subarray Sum
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an array of positive integers nums, return the maximum possible sum of an strictly increasing subarray in nums.
+
+A subarray is defined as a contiguous sequence of numbers in an array.
+
+ 
+
+Example 1:
+
+Input: nums = [10,20,30,5,10,50]
+Output: 65
+Explanation: [5,10,50] is the ascending subarray with the maximum sum of 65.
+Example 2:
+
+Input: nums = [10,20,30,40,50]
+Output: 150
+Explanation: [10,20,30,40,50] is the ascending subarray with the maximum sum of 150.
+Example 3:
+
+Input: nums = [12,17,15,13,10,11,12]
+Output: 33
+Explanation: [10,11,12] is the ascending subarray with the maximum sum of 33.
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+1 <= nums[i] <= 100
+sollution:
+from typing import List
+
+class Solution:
+    def maxAscendingSum(self, nums: List[int]) -> int:
+        cur = best = nums[0]
+
+        for prev, x in zip(nums, nums[1:]):
+            cur = cur + x if x > prev else x
+            best = max(best, cur)
+
+        return best
+
+4. 1984. Minimum Difference Between Highest and Lowest of K Scores
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 0-indexed integer array nums, where nums[i] represents the score of the ith student. You are also given an integer k.
+
+Pick the scores of any k students from the array so that the difference between the highest and the lowest of the k scores is minimized.
+
+Return the minimum possible difference.
+
+ 
+
+Example 1:
+
+Input: nums = [90], k = 1
+Output: 0
+Explanation: There is one way to pick score(s) of one student:
+- [90]. The difference between the highest and lowest score is 90 - 90 = 0.
+The minimum possible difference is 0.
+Example 2:
+
+Input: nums = [9,4,1,7], k = 2
+Output: 2
+Explanation: There are six ways to pick score(s) of two students:
+- [9,4,1,7]. The difference between the highest and lowest score is 9 - 4 = 5.
+- [9,4,1,7]. The difference between the highest and lowest score is 9 - 1 = 8.
+- [9,4,1,7]. The difference between the highest and lowest score is 9 - 7 = 2.
+- [9,4,1,7]. The difference between the highest and lowest score is 4 - 1 = 3.
+- [9,4,1,7]. The difference between the highest and lowest score is 7 - 4 = 3.
+- [9,4,1,7]. The difference between the highest and lowest score is 7 - 1 = 6.
+The minimum possible difference is 2.
+ 
+
+Constraints:
+
+1 <= k <= nums.length <= 1000
+0 <= nums[i] <= 105
+solution:
+from typing import List
+
+class Solution:
+    def minimumDifference(self, nums: List[int], k: int) -> int:
+        nums.sort()
+        return min(nums[i + k - 1] - nums[i] for i in range(len(nums) - k + 1))
+
+5. 888. Fair Candy Swap
+Easy
+Topics
+premium lock icon
+Companies
+Alice and Bob have a different total number of candies. You are given two integer arrays aliceSizes and bobSizes where aliceSizes[i] is the number of candies of the ith box of candy that Alice has and bobSizes[j] is the number of candies of the jth box of candy that Bob has.
+
+Since they are friends, they would like to exchange one candy box each so that after the exchange, they both have the same total amount of candy. The total amount of candy a person has is the sum of the number of candies in each box they have.
+
+Return an integer array answer where answer[0] is the number of candies in the box that Alice must exchange, and answer[1] is the number of candies in the box that Bob must exchange. If there are multiple answers, you may return any one of them. It is guaranteed that at least one answer exists.
+
+ 
+
+Example 1:
+
+Input: aliceSizes = [1,1], bobSizes = [2,2]
+Output: [1,2]
+Example 2:
+
+Input: aliceSizes = [1,2], bobSizes = [2,3]
+Output: [1,2]
+Example 3:
+
+Input: aliceSizes = [2], bobSizes = [1,3]
+Output: [2,3]
+ 
+
+Constraints:
+
+1 <= aliceSizes.length, bobSizes.length <= 104
+1 <= aliceSizes[i], bobSizes[j] <= 105
+Alice and Bob have a different total number of candies.
+There will be at least one valid answer for the given input.
+solution:
+from typing import List
+
+class Solution:
+    def fairCandySwap(self, aliceSizes: List[int], bobSizes: List[int]) -> List[int]:
+        sum_a = sum(aliceSizes)
+        sum_b = sum(bobSizes)
+
+        # Alice gives a, Bob gives b:
+        # sum_a - a + b == sum_b - b + a
+        # => a - b == (sum_a - sum_b) / 2
+        diff = (sum_a - sum_b) // 2
+
+        bob_set = set(bobSizes)
+
+        for a in aliceSizes:
+            b = a - diff
+            if b in bob_set:
+                return [a, b]
+
+        return []
+
+l = 5

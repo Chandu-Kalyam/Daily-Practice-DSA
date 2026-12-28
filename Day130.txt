@@ -1,0 +1,285 @@
+Leetcode:
+1. 566. Reshape the Matrix
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+In MATLAB, there is a handy function called reshape which can reshape an m x n matrix into a new one with a different size r x c keeping its original data.
+
+You are given an m x n matrix mat and two integers r and c representing the number of rows and the number of columns of the wanted reshaped matrix.
+
+The reshaped matrix should be filled with all the elements of the original matrix in the same row-traversing order as they were.
+
+If the reshape operation with given parameters is possible and legal, output the new reshaped matrix; Otherwise, output the original matrix.
+
+ 
+
+Example 1:
+
+
+Input: mat = [[1,2],[3,4]], r = 1, c = 4
+Output: [[1,2,3,4]]
+Example 2:
+
+
+Input: mat = [[1,2],[3,4]], r = 2, c = 4
+Output: [[1,2],[3,4]]
+ 
+
+Constraints:
+
+m == mat.length
+n == mat[i].length
+1 <= m, n <= 100
+-1000 <= mat[i][j] <= 1000
+1 <= r, c <= 300
+solution:
+from typing import List
+
+class Solution:
+    def matrixReshape(self, mat: List[List[int]], r: int, c: int) -> List[List[int]]:
+        m, n = len(mat), len(mat[0])
+        if m * n != r * c:
+            return mat
+
+        flat = [x for row in mat for x in row]
+        return [flat[i * c:(i + 1) * c] for i in range(r)]
+
+2. 3417. Zigzag Grid Traversal With Skip
+Easy
+Topics
+premium lock icon
+Companies
+You are given an m x n 2D array grid of positive integers.
+
+Your task is to traverse grid in a zigzag pattern while skipping every alternate cell.
+
+Zigzag pattern traversal is defined as following the below actions:
+
+Start at the top-left cell (0, 0).
+Move right within a row until the end of the row is reached.
+Drop down to the next row, then traverse left until the beginning of the row is reached.
+Continue alternating between right and left traversal until every row has been traversed.
+Note that you must skip every alternate cell during the traversal.
+
+Return an array of integers result containing, in order, the value of the cells visited during the zigzag traversal with skips.
+
+ 
+
+Example 1:
+
+Input: grid = [[1,2],[3,4]]
+
+Output: [1,4]
+
+Explanation:
+
+
+
+Example 2:
+
+Input: grid = [[2,1],[2,1],[2,1]]
+
+Output: [2,1,2]
+
+Explanation:
+
+
+
+Example 3:
+
+Input: grid = [[1,2,3],[4,5,6],[7,8,9]]
+
+Output: [1,3,5,7,9]
+
+Explanation:
+
+
+
+ 
+
+Constraints:
+
+2 <= n == grid.length <= 50
+2 <= m == grid[i].length <= 50
+1 <= grid[i][j] <= 2500
+solution:
+from typing import List
+
+class Solution:
+    def zigzagTraversal(self, grid: List[List[int]]) -> List[int]:
+        order = [
+            x
+            for i, row in enumerate(grid)
+            for x in (row if i % 2 == 0 else row[::-1])
+        ]
+        return order[::2]
+
+3. 1608. Special Array With X Elements Greater Than or Equal X
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an array nums of non-negative integers. nums is considered special if there exists a number x such that there are exactly x numbers in nums that are greater than or equal to x.
+
+Notice that x does not have to be an element in nums.
+
+Return x if the array is special, otherwise, return -1. It can be proven that if nums is special, the value for x is unique.
+
+ 
+
+Example 1:
+
+Input: nums = [3,5]
+Output: 2
+Explanation: There are 2 values (3 and 5) that are greater than or equal to 2.
+Example 2:
+
+Input: nums = [0,0]
+Output: -1
+Explanation: No numbers fit the criteria for x.
+If x = 0, there should be 0 numbers >= x, but there are 2.
+If x = 1, there should be 1 number >= x, but there are 0.
+If x = 2, there should be 2 numbers >= x, but there are 0.
+x cannot be greater since there are only 2 numbers in nums.
+Example 3:
+
+Input: nums = [0,4,3,0,4]
+Output: 3
+Explanation: There are 3 values that are greater than or equal to 3.
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+0 <= nums[i] <= 1000
+solution:
+from typing import List
+
+class Solution:
+    def specialArray(self, nums: List[int]) -> int:
+        n = len(nums)
+        count = [0] * (n + 1)
+
+        for v in nums:
+            count[min(v, n)] += 1
+
+        total = 0
+        for x in range(n, 0, -1):
+            total += count[x]
+            if total == x:
+                return x
+
+        return -1
+
+4. 3507. Minimum Pair Removal to Sort Array I
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an array nums, you can perform the following operation any number of times:
+
+Select the adjacent pair with the minimum sum in nums. If multiple such pairs exist, choose the leftmost one.
+Replace the pair with their sum.
+Return the minimum number of operations needed to make the array non-decreasing.
+
+An array is said to be non-decreasing if each element is greater than or equal to its previous element (if it exists).
+
+ 
+
+Example 1:
+
+Input: nums = [5,2,3,1]
+
+Output: 2
+
+Explanation:
+
+The pair (3,1) has the minimum sum of 4. After replacement, nums = [5,2,4].
+The pair (2,4) has the minimum sum of 6. After replacement, nums = [5,6].
+The array nums became non-decreasing in two operations.
+
+Example 2:
+
+Input: nums = [1,2,2]
+
+Output: 0
+
+Explanation:
+
+The array nums is already sorted.
+
+ 
+
+Constraints:
+
+1 <= nums.length <= 50
+-1000 <= nums[i] <= 1000
+solution:
+from typing import List
+
+class Solution:
+    def minimumPairRemoval(self, nums: List[int]) -> int:
+        ops = 0
+        while any(a > b for a, b in zip(nums, nums[1:])):
+            i = min(range(len(nums) - 1), key=lambda i: (nums[i] + nums[i + 1], i))
+            nums[i:i + 2] = [nums[i] + nums[i + 1]]
+            ops += 1
+        return ops
+
+5. 1413. Minimum Value to Get Positive Step by Step Sum
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an array of integers nums, you start with an initial positive value startValue.
+
+In each iteration, you calculate the step by step sum of startValue plus elements in nums (from left to right).
+
+Return the minimum positive value of startValue such that the step by step sum is never less than 1.
+
+ 
+
+Example 1:
+
+Input: nums = [-3,2,-3,4,2]
+Output: 5
+Explanation: If you choose startValue = 4, in the third iteration your step by step sum is less than 1.
+step by step sum
+startValue = 4 | startValue = 5 | nums
+  (4 -3 ) = 1  | (5 -3 ) = 2    |  -3
+  (1 +2 ) = 3  | (2 +2 ) = 4    |   2
+  (3 -3 ) = 0  | (4 -3 ) = 1    |  -3
+  (0 +4 ) = 4  | (1 +4 ) = 5    |   4
+  (4 +2 ) = 6  | (5 +2 ) = 7    |   2
+Example 2:
+
+Input: nums = [1,2]
+Output: 1
+Explanation: Minimum start value should be positive. 
+Example 3:
+
+Input: nums = [1,-2,-3]
+Output: 5
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+-100 <= nums[i] <= 100
+solution:
+from typing import List
+
+class Solution:
+    def minStartValue(self, nums: List[int]) -> int:
+        prefix = min_prefix = 0
+        for x in nums:
+            prefix += x
+            min_prefix = min(min_prefix, prefix)
+        return 1 - min_prefix
+
+l = 5

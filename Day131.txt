@@ -1,0 +1,231 @@
+Leetcode:
+1. 448. Find All Numbers Disappeared in an Array
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an array nums of n integers where nums[i] is in the range [1, n], return an array of all the integers in the range [1, n] that do not appear in nums.
+
+ 
+
+Example 1:
+
+Input: nums = [4,3,2,7,8,2,3,1]
+Output: [5,6]
+Example 2:
+
+Input: nums = [1,1]
+Output: [2]
+ 
+
+Constraints:
+
+n == nums.length
+1 <= n <= 105
+1 <= nums[i] <= n
+ 
+
+Follow up: Could you do it without extra space and in O(n) runtime? You may assume the returned list does not count as extra space.
+solution:
+class Solution:
+    def findDisappearedNumbers(self, nums: list[int]) -> list[int]:
+        s = set(nums)
+        return [i for i in range(1, len(nums) + 1) if i not in s]
+        
+2. 2293. Min Max Game
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 0-indexed integer array nums whose length is a power of 2.
+
+Apply the following algorithm on nums:
+
+Let n be the length of nums. If n == 1, end the process. Otherwise, create a new 0-indexed integer array newNums of length n / 2.
+For every even index i where 0 <= i < n / 2, assign the value of newNums[i] as min(nums[2 * i], nums[2 * i + 1]).
+For every odd index i where 0 <= i < n / 2, assign the value of newNums[i] as max(nums[2 * i], nums[2 * i + 1]).
+Replace the array nums with newNums.
+Repeat the entire process starting from step 1.
+Return the last number that remains in nums after applying the algorithm.
+
+ 
+
+Example 1:
+
+
+Input: nums = [1,3,5,2,4,8,2,2]
+Output: 1
+Explanation: The following arrays are the results of applying the algorithm repeatedly.
+First: nums = [1,5,4,2]
+Second: nums = [1,4]
+Third: nums = [1]
+1 is the last remaining number, so we return 1.
+Example 2:
+
+Input: nums = [3]
+Output: 3
+Explanation: 3 is already the last remaining number, so we return 3.
+ 
+
+Constraints:
+
+1 <= nums.length <= 1024
+1 <= nums[i] <= 109
+nums.length is a power of 2.
+solution:
+class Solution:
+    def minMaxGame(self, nums: List[int]) -> int:
+        while len(nums) > 1:
+            it = iter(nums)
+            nums = [
+                min(a, b) if i % 2 == 0 else max(a, b)
+                for i, (a, b) in enumerate(zip(it, it))
+            ]
+        return nums[0]
+
+3. 
+Code
+Testcase
+Test Result
+724. Find Pivot Index
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an array of integers nums, calculate the pivot index of this array.
+
+The pivot index is the index where the sum of all the numbers strictly to the left of the index is equal to the sum of all the numbers strictly to the index's right.
+
+If the index is on the left edge of the array, then the left sum is 0 because there are no elements to the left. This also applies to the right edge of the array.
+
+Return the leftmost pivot index. If no such index exists, return -1.
+
+ 
+
+Example 1:
+
+Input: nums = [1,7,3,6,5,6]
+Output: 3
+Explanation:
+The pivot index is 3.
+Left sum = nums[0] + nums[1] + nums[2] = 1 + 7 + 3 = 11
+Right sum = nums[4] + nums[5] = 5 + 6 = 11
+Example 2:
+
+Input: nums = [1,2,3]
+Output: -1
+Explanation:
+There is no index that satisfies the conditions in the problem statement.
+Example 3:
+
+Input: nums = [2,1,-1]
+Output: 0
+Explanation:
+The pivot index is 0.
+Left sum = 0 (no elements to the left of index 0)
+Right sum = nums[1] + nums[2] = 1 + -1 = 0
+ 
+
+Constraints:
+
+1 <= nums.length <= 104
+-1000 <= nums[i] <= 1000
+ 
+
+Note: This question is the same as 1991: https://leetcode.com/problems/find-the-middle-index-in-array/
+solution:
+from typing import List
+
+class Solution:
+    def pivotIndex(self, nums: List[int]) -> int:
+        total = sum(nums)
+        left = 0
+
+        for i, x in enumerate(nums):
+            if left == total - left - x:
+                return i
+            left += x
+
+        return -1
+
+4. 1437. Check If All 1's Are at Least Length K Places Away
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an binary array nums and an integer k, return true if all 1's are at least k places away from each other, otherwise return false.
+
+ 
+
+Example 1:
+
+
+Input: nums = [1,0,0,0,1,0,0,1], k = 2
+Output: true
+Explanation: Each of the 1s are at least 2 places away from each other.
+Example 2:
+
+
+Input: nums = [1,0,0,1,0,1], k = 2
+Output: false
+Explanation: The second 1 and third 1 are only one apart from each other.
+ 
+
+Constraints:
+
+1 <= nums.length <= 105
+0 <= k <= nums.length
+nums[i] is 0 or 1
+solution:
+class Solution:
+    def kLengthApart(self, nums: List[int], k: int) -> bool:
+        pos = [i for i, x in enumerate(nums) if x]
+        return all(b - a > k for a, b in zip(pos, pos[1:]))
+
+5. 1848. Minimum Distance to the Target Element
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an integer array nums (0-indexed) and two integers target and start, find an index i such that nums[i] == target and abs(i - start) is minimized. Note that abs(x) is the absolute value of x.
+
+Return abs(i - start).
+
+It is guaranteed that target exists in nums.
+
+ 
+
+Example 1:
+
+Input: nums = [1,2,3,4,5], target = 5, start = 3
+Output: 1
+Explanation: nums[4] = 5 is the only value equal to target, so the answer is abs(4 - 3) = 1.
+Example 2:
+
+Input: nums = [1], target = 1, start = 0
+Output: 0
+Explanation: nums[0] = 1 is the only value equal to target, so the answer is abs(0 - 0) = 0.
+Example 3:
+
+Input: nums = [1,1,1,1,1,1,1,1,1,1], target = 1, start = 0
+Output: 0
+Explanation: Every value of nums is 1, but nums[0] minimizes abs(i - start), which is abs(0 - 0) = 0.
+ 
+
+Constraints:
+
+1 <= nums.length <= 1000
+1 <= nums[i] <= 104
+0 <= start < nums.length
+target is in nums.
+solution:
+class Solution:
+    def getMinDistance(self, nums: list[int], target: int, start: int) -> int:
+        return min(abs(i -  start) for i, num in enumerate(nums) if num == target)
+
+l = 5

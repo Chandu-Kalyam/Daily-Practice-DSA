@@ -1,0 +1,224 @@
+Leetcode:
+1. 1539. Kth Missing Positive Number
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an array arr of positive integers sorted in a strictly increasing order, and an integer k.
+
+Return the kth positive integer that is missing from this array.
+
+ 
+
+Example 1:
+
+Input: arr = [2,3,4,7,11], k = 5
+Output: 9
+Explanation: The missing positive integers are [1,5,6,8,9,10,12,13,...]. The 5th missing positive integer is 9.
+Example 2:
+
+Input: arr = [1,2,3,4], k = 2
+Output: 6
+Explanation: The missing positive integers are [5,6,7,...]. The 2nd missing positive integer is 6.
+ 
+
+Constraints:
+
+1 <= arr.length <= 1000
+1 <= arr[i] <= 1000
+1 <= k <= 1000
+arr[i] < arr[j] for 1 <= i < j <= arr.length
+ 
+
+Follow up:
+
+Could you solve this problem in less than O(n) complexity?
+solution:
+class Solution:
+    def findKthPositive(self, arr: list[int], k: int) -> int:
+        s = set(arr)
+        return [i for i in range(1, max(arr) + k + 1) if i not in s][k - 1]
+
+2. 2164. Sort Even and Odd Indices Independently
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 0-indexed integer array nums. Rearrange the values of nums according to the following rules:
+
+Sort the values at odd indices of nums in non-increasing order.
+For example, if nums = [4,1,2,3] before this step, it becomes [4,3,2,1] after. The values at odd indices 1 and 3 are sorted in non-increasing order.
+Sort the values at even indices of nums in non-decreasing order.
+For example, if nums = [4,1,2,3] before this step, it becomes [2,1,4,3] after. The values at even indices 0 and 2 are sorted in non-decreasing order.
+Return the array formed after rearranging the values of nums.
+
+ 
+
+Example 1:
+
+Input: nums = [4,1,2,3]
+Output: [2,3,4,1]
+Explanation: 
+First, we sort the values present at odd indices (1 and 3) in non-increasing order.
+So, nums changes from [4,1,2,3] to [4,3,2,1].
+Next, we sort the values present at even indices (0 and 2) in non-decreasing order.
+So, nums changes from [4,1,2,3] to [2,3,4,1].
+Thus, the array formed after rearranging the values is [2,3,4,1].
+Example 2:
+
+Input: nums = [2,1]
+Output: [2,1]
+Explanation: 
+Since there is exactly one odd index and one even index, no rearrangement of values takes place.
+The resultant array formed is [2,1], which is the same as the initial array. 
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+1 <= nums[i] <= 100
+solution:
+class Solution:
+    def sortEvenOdd(self, nums: list[int]) -> list[int]:
+        nums[::2] = sorted(nums[::2])
+        nums[1::2] = sorted(nums[1::2], reverse = True)
+        return nums
+
+
+3. 1491. Average Salary Excluding the Minimum and Maximum Salary
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an array of unique integers salary where salary[i] is the salary of the ith employee.
+
+Return the average salary of employees excluding the minimum and maximum salary. Answers within 10-5 of the actual answer will be accepted.
+
+ 
+
+Example 1:
+
+Input: salary = [4000,3000,1000,2000]
+Output: 2500.00000
+Explanation: Minimum salary and maximum salary are 1000 and 4000 respectively.
+Average salary excluding minimum and maximum salary is (2000+3000) / 2 = 2500
+Example 2:
+
+Input: salary = [1000,2000,3000]
+Output: 2000.00000
+Explanation: Minimum salary and maximum salary are 1000 and 3000 respectively.
+Average salary excluding minimum and maximum salary is (2000) / 1 = 2000
+ 
+
+Constraints:
+
+3 <= salary.length <= 100
+1000 <= salary[i] <= 106
+All the integers of salary are unique.
+solution:
+from typing import List
+
+class Solution:
+    def average(self, salary: List[int]) -> float:
+        return (sum(salary) - min(salary) - max(salary)) / (len(salary) - 2)
+
+
+4. 2717. Semi-Ordered Permutation
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 0-indexed permutation of n integers nums.
+
+A permutation is called semi-ordered if the first number equals 1 and the last number equals n. You can perform the below operation as many times as you want until you make nums a semi-ordered permutation:
+
+Pick two adjacent elements in nums, then swap them.
+Return the minimum number of operations to make nums a semi-ordered permutation.
+
+A permutation is a sequence of integers from 1 to n of length n containing each number exactly once.
+
+ 
+
+Example 1:
+
+Input: nums = [2,1,4,3]
+Output: 2
+Explanation: We can make the permutation semi-ordered using these sequence of operations: 
+1 - swap i = 0 and j = 1. The permutation becomes [1,2,4,3].
+2 - swap i = 2 and j = 3. The permutation becomes [1,2,3,4].
+It can be proved that there is no sequence of less than two operations that make nums a semi-ordered permutation. 
+Example 2:
+
+Input: nums = [2,4,1,3]
+Output: 3
+Explanation: We can make the permutation semi-ordered using these sequence of operations:
+1 - swap i = 1 and j = 2. The permutation becomes [2,1,4,3].
+2 - swap i = 0 and j = 1. The permutation becomes [1,2,4,3].
+3 - swap i = 2 and j = 3. The permutation becomes [1,2,3,4].
+It can be proved that there is no sequence of less than three operations that make nums a semi-ordered permutation.
+Example 3:
+
+Input: nums = [1,3,4,2,5]
+Output: 0
+Explanation: The permutation is already a semi-ordered permutation.
+ 
+
+Constraints:
+
+2 <= nums.length == n <= 50
+1 <= nums[i] <= 50
+nums is a permutation.
+solution:
+from typing import List
+
+class Solution:
+    def semiOrderedPermutation(self, nums: List[int]) -> int:
+        n = len(nums)
+        i = nums.index(1)
+        j = nums.index(n)
+        return i + (n - 1 - j) - (i > j)
+
+5. 896. Monotonic Array
+Easy
+Topics
+premium lock icon
+Companies
+An array is monotonic if it is either monotone increasing or monotone decreasing.
+
+An array nums is monotone increasing if for all i <= j, nums[i] <= nums[j]. An array nums is monotone decreasing if for all i <= j, nums[i] >= nums[j].
+
+Given an integer array nums, return true if the given array is monotonic, or false otherwise.
+
+ 
+
+Example 1:
+
+Input: nums = [1,2,2,3]
+Output: true
+Example 2:
+
+Input: nums = [6,5,4,4]
+Output: true
+Example 3:
+
+Input: nums = [1,3,2]
+Output: false
+ 
+
+Constraints:
+
+1 <= nums.length <= 105
+-105 <= nums[i] <= 105
+solution:
+class Solution:
+    def isMonotonic(self, nums: List[int]) -> bool:
+        return (
+            all(a <= b for a, b in zip(nums, nums[1:])) or
+            all(a >= b for a, b in zip(nums, nums[1:]))
+        )
+
+l = 5

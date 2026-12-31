@@ -1,0 +1,275 @@
+Leetcode:
+1. 2899. Last Visited Integers
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an integer array nums where nums[i] is either a positive integer or -1. We need to find for each -1 the respective positive integer, which we call the last visited integer.
+
+To achieve this goal, let's define two empty arrays: seen and ans.
+
+Start iterating from the beginning of the array nums.
+
+If a positive integer is encountered, prepend it to the front of seen.
+If -1 is encountered, let k be the number of consecutive -1s seen so far (including the current -1),
+If k is less than or equal to the length of seen, append the k-th element of seen to ans.
+If k is strictly greater than the length of seen, append -1 to ans.
+Return the array ans.
+
+ 
+
+Example 1:
+
+Input: nums = [1,2,-1,-1,-1]
+
+Output: [2,1,-1]
+
+Explanation:
+
+Start with seen = [] and ans = [].
+
+Process nums[0]: The first element in nums is 1. We prepend it to the front of seen. Now, seen == [1].
+Process nums[1]: The next element is 2. We prepend it to the front of seen. Now, seen == [2, 1].
+Process nums[2]: The next element is -1. This is the first occurrence of -1, so k == 1. We look for the first element in seen. We append 2 to ans. Now, ans == [2].
+Process nums[3]: Another -1. This is the second consecutive -1, so k == 2. The second element in seen is 1, so we append 1 to ans. Now, ans == [2, 1].
+Process nums[4]: Another -1, the third in a row, making k = 3. However, seen only has two elements ([2, 1]). Since k is greater than the number of elements in seen, we append -1 to ans. Finally, ans == [2, 1, -1].
+Example 2:
+
+Input: nums = [1,-1,2,-1,-1]
+
+Output: [1,2,1]
+
+Explanation:
+
+Start with seen = [] and ans = [].
+
+Process nums[0]: The first element in nums is 1. We prepend it to the front of seen. Now, seen == [1].
+Process nums[1]: The next element is -1. This is the first occurrence of -1, so k == 1. We look for the first element in seen, which is 1. Append 1 to ans. Now, ans == [1].
+Process nums[2]: The next element is 2. Prepend this to the front of seen. Now, seen == [2, 1].
+Process nums[3]: The next element is -1. This -1 is not consecutive to the first -1 since 2 was in between. Thus, k resets to 1. The first element in seen is 2, so append 2 to ans. Now, ans == [1, 2].
+Process nums[4]: Another -1. This is consecutive to the previous -1, so k == 2. The second element in seen is 1, append 1 to ans. Finally, ans == [1, 2, 1].
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+nums[i] == -1 or 1 <= nums[i] <= 100
+solution:
+from typing import List
+
+class Solution:
+    def lastVisitedIntegers(self, nums: List[int]) -> List[int]:
+        seen = []
+        ans = []
+        k = 0
+
+        for x in nums:
+            if x == -1:
+                k += 1
+                ans.append(seen[-k] if k <= len(seen) else -1)
+            else:
+                seen.append(x)
+                k = 0
+
+        return ans
+
+2. 1287. Element Appearing More Than 25% In Sorted Array
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an integer array sorted in non-decreasing order, there is exactly one integer in the array that occurs more than 25% of the time, return that integer.
+
+ 
+
+Example 1:
+
+Input: arr = [1,2,2,6,6,6,6,7,10]
+Output: 6
+Example 2:
+
+Input: arr = [1,1]
+Output: 1
+ 
+
+Constraints:
+
+1 <= arr.length <= 104
+0 <= arr[i] <= 105
+solution:
+from typing import List
+from bisect import bisect_left, bisect_right
+
+class Solution:
+    def findSpecialInteger(self, arr: List[int]) -> int:
+        n = len(arr)
+        for x in (arr[n // 4], arr[n // 2], arr[3 * n // 4]):
+            if bisect_right(arr, x) - bisect_left(arr, x) > n // 4:
+                return x
+
+3. 4056. Number of Intersecting Interval Pairs I
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 2D integer array intervals of n elements, where intervals[i] = [starti, endi] represents the closed interval from starti to endi.
+
+Return the number of pairs of indices (i, j) such that 0 <= i < j < n and intervals[i] and intervals[j] intersect.
+
+Two intervals intersect if they have at least one point in common, including when they only share an endpoint.
+
+ 
+
+Example 1:
+
+Input: intervals = [[1,2],[2,3],[3,4]]
+
+Output: 2
+
+Explanation:
+
+There are 2 intersecting interval pairs:
+
+Intervals [1, 2] and [2, 3] intersect at the point 2.
+Intervals [2, 3] and [3, 4] intersect at the point 3.
+Example 2:
+
+Input: intervals = [[1,5],[2,4],[3,6]]
+
+Output: 3
+
+Explanation:
+
+There are 3 intersecting interval pairs:
+
+The intersection of [1, 5] and [2, 4] is [2, 4].
+The intersection of [1, 5] and [3, 6] is [3, 5].
+The intersection of [2, 4] and [3, 6] is [3, 4].
+Example 3:
+
+Input: intervals = [[1,2],[3,4],[5,6]]
+
+Output: 0
+
+Explanation:
+
+There are no intersecting interval pairs. Hence, the answer is 0.
+
+ 
+
+Constraints:
+
+2 <= n == intervals.length <= 100
+intervals[i] = [starti, endi]
+0 <= starti <= endi <= 100
+solution:
+from typing import List
+
+class Solution:
+    def countIntersectingIntervals(self, intervals: List[List[int]]) -> int:
+        n = len(intervals)
+        return sum(
+            intervals[i][0] <= intervals[j][1] and intervals[j][0] <= intervals[i][1]
+            for i in range(n)
+            for j in range(i + 1, n)
+        )
+
+4. 3392. Count Subarrays of Length Three With a Condition
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given an integer array nums, return the number of subarrays of length 3 such that the sum of the first and third numbers equals exactly half of the second number.
+
+ 
+
+Example 1:
+
+Input: nums = [1,2,1,4,1]
+
+Output: 1
+
+Explanation:
+
+Only the subarray [1,4,1] contains exactly 3 elements where the sum of the first and third numbers equals half the middle number.
+
+Example 2:
+
+Input: nums = [1,1,1]
+
+Output: 0
+
+Explanation:
+
+[1,1,1] is the only subarray of length 3. However, its first and third numbers do not add to half the middle number.
+
+ 
+
+Constraints:
+
+3 <= nums.length <= 100
+-100 <= nums[i] <= 100
+solution:
+from typing import List
+
+class Solution:
+    def countSubarrays(self, nums: List[int]) -> int:
+        return sum(2 * (a+c) == b for a,b,c in zip(nums, nums[1:], nums[2:]))
+
+5. 2335. Minimum Amount of Time to Fill Cups
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You have a water dispenser that can dispense cold, warm, and hot water. Every second, you can either fill up 2 cups with different types of water, or 1 cup of any type of water.
+
+You are given a 0-indexed integer array amount of length 3 where amount[0], amount[1], and amount[2] denote the number of cold, warm, and hot water cups you need to fill respectively. Return the minimum number of seconds needed to fill up all the cups.
+
+ 
+
+Example 1:
+
+Input: amount = [1,4,2]
+Output: 4
+Explanation: One way to fill up the cups is:
+Second 1: Fill up a cold cup and a warm cup.
+Second 2: Fill up a warm cup and a hot cup.
+Second 3: Fill up a warm cup and a hot cup.
+Second 4: Fill up a warm cup.
+It can be proven that 4 is the minimum number of seconds needed.
+Example 2:
+
+Input: amount = [5,4,4]
+Output: 7
+Explanation: One way to fill up the cups is:
+Second 1: Fill up a cold cup, and a hot cup.
+Second 2: Fill up a cold cup, and a warm cup.
+Second 3: Fill up a cold cup, and a warm cup.
+Second 4: Fill up a warm cup, and a hot cup.
+Second 5: Fill up a cold cup, and a hot cup.
+Second 6: Fill up a cold cup, and a warm cup.
+Second 7: Fill up a hot cup.
+Example 3:
+
+Input: amount = [5,0,0]
+Output: 5
+Explanation: Every second, we fill up a cold cup.
+ 
+
+Constraints:
+
+amount.length == 3
+0 <= amount[i] <= 100
+solution:
+from typing import List
+
+class Solution:
+    def fillCups(self, amount: List[int]) -> int:
+        return max(max(amount), (sum(amount) + 1) // 2)
+
+l = 5

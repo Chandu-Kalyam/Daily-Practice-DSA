@@ -1,0 +1,281 @@
+Leetcode:
+1. 350. Intersection of Two Arrays II
+Easy
+Topics
+premium lock icon
+Companies
+Given two integer arrays nums1 and nums2, return an array of their intersection. Each element in the result must appear as many times as it shows in both arrays and you may return the result in any order.
+
+ 
+
+Example 1:
+
+Input: nums1 = [1,2,2,1], nums2 = [2,2]
+Output: [2,2]
+Example 2:
+
+Input: nums1 = [4,9,5], nums2 = [9,4,9,8,4]
+Output: [4,9]
+Explanation: [9,4] is also accepted.
+ 
+
+Constraints:
+
+1 <= nums1.length, nums2.length <= 1000
+0 <= nums1[i], nums2[i] <= 1000
+ 
+
+Follow up:
+
+What if the given array is already sorted? How would you optimize your algorithm?
+What if nums1's size is small compared to nums2's size? Which algorithm is better?
+What if elements of nums2 are stored on disk, and the memory is limited such that you cannot load all elements into the memory at once?
+solution:
+from typing import List
+from collections import Counter
+
+class Solution:
+    def intersect(self, nums1: List[int], nums2: List[int]) -> List[int]:
+        c1, c2 = Counter(nums1), Counter(nums2)
+        return [x for x in c1 for _ in range(min(c1[x], c2[x]))]
+
+2. 2540. Minimum Common Value
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given two integer arrays nums1 and nums2, sorted in non-decreasing order, return the minimum integer common to both arrays. If there is no common integer amongst nums1 and nums2, return -1.
+
+Note that an integer is said to be common to nums1 and nums2 if both arrays have at least one occurrence of that integer.
+
+ 
+
+Example 1:
+
+Input: nums1 = [1,2,3], nums2 = [2,4]
+Output: 2
+Explanation: The smallest element common to both arrays is 2, so we return 2.
+Example 2:
+
+Input: nums1 = [1,2,3,6], nums2 = [2,3,4,5]
+Output: 2
+Explanation: There are two common elements in the array 2 and 3 out of which 2 is the smallest, so 2 is returned.
+ 
+
+Constraints:
+
+1 <= nums1.length, nums2.length <= 105
+1 <= nums1[i], nums2[j] <= 109
+Both nums1 and nums2 are sorted in non-decreasing order.
+solution:
+class Solution:
+    def getCommon(self, nums1: list[int], nums2: list[int]) -> int:
+        inter = set(nums1) & set(nums2)
+        return min(inter) if inter else -1
+
+3. 3769. Sort Integers by Binary Reflection
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer array nums.
+
+The binary reflection of a positive integer is defined as the number obtained by reversing the order of its binary digits (ignoring any leading zeros) and interpreting the resulting binary number as a decimal.
+
+Sort the array in ascending order based on the binary reflection of each element. If two different numbers have the same binary reflection, the smaller original number should appear first.
+
+Return the resulting sorted array.
+
+ 
+
+Example 1:
+
+Input: nums = [4,5,4]
+
+Output: [4,4,5]
+
+Explanation:
+
+Binary reflections are:
+
+4 -> (binary) 100 -> (reversed) 001 -> 1
+5 -> (binary) 101 -> (reversed) 101 -> 5
+4 -> (binary) 100 -> (reversed) 001 -> 1
+Sorting by the reflected values gives [4, 4, 5].
+Example 2:
+
+Input: nums = [3,6,5,8]
+
+Output: [8,3,6,5]
+
+Explanation:
+
+Binary reflections are:
+
+3 -> (binary) 11 -> (reversed) 11 -> 3
+6 -> (binary) 110 -> (reversed) 011 -> 3
+5 -> (binary) 101 -> (reversed) 101 -> 5
+8 -> (binary) 1000 -> (reversed) 0001 -> 1
+Sorting by the reflected values gives [8, 3, 6, 5].
+Note that 3 and 6 have the same reflection, so we arrange them in increasing order of original value.
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+1 <= nums[i] <= 109
+solution:
+from typing import List
+
+class Solution:
+    def sortByReflection(self, nums: List[int]) -> List[int]:
+        return sorted(nums, key=lambda x: (int(bin(x)[2:][::-1], 2), x))
+
+4. 3364. Minimum Positive Sum Subarray 
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer array nums and two integers l and r. Your task is to find the minimum sum of a subarray whose size is between l and r (inclusive) and whose sum is greater than 0.
+
+Return the minimum sum of such a subarray. If no such subarray exists, return -1.
+
+A subarray is a contiguous non-empty sequence of elements within an array.
+
+ 
+
+Example 1:
+
+Input: nums = [3, -2, 1, 4], l = 2, r = 3
+
+Output: 1
+
+Explanation:
+
+The subarrays of length between l = 2 and r = 3 where the sum is greater than 0 are:
+
+[3, -2] with a sum of 1
+[1, 4] with a sum of 5
+[3, -2, 1] with a sum of 2
+[-2, 1, 4] with a sum of 3
+Out of these, the subarray [3, -2] has a sum of 1, which is the smallest positive sum. Hence, the answer is 1.
+
+Example 2:
+
+Input: nums = [-2, 2, -3, 1], l = 2, r = 3
+
+Output: -1
+
+Explanation:
+
+There is no subarray of length between l and r that has a sum greater than 0. So, the answer is -1.
+
+Example 3:
+
+Input: nums = [1, 2, 3, 4], l = 2, r = 4
+
+Output: 3
+
+Explanation:
+
+The subarray [1, 2] has a length of 2 and the minimum sum greater than 0. So, the answer is 3.
+
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+1 <= l <= r <= nums.length
+-1000 <= nums[i] <= 1000
+solution:
+from typing import List
+from itertools import accumulate
+
+class Solution:
+    def minimumSumSubarray(self, nums: List[int], l: int, r: int) -> int:
+        p = [0] + list(accumulate(nums))
+        n = len(nums)
+        return min(
+            (
+                p[j] - p[i]
+                for i in range(n)
+                for j in range(i + l, min(i + r, n) + 1)
+                if p[j] > p[i]
+            ),
+            default=-1,
+        )
+
+5. 2815. Max Pair Sum in an Array
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer array nums. You have to find the maximum sum of a pair of numbers from nums such that the largest digit in both numbers is equal.
+
+For example, 2373 is made up of three distinct digits: 2, 3, and 7, where 7 is the largest among them.
+
+Return the maximum sum or -1 if no such pair exists.
+
+ 
+
+Example 1:
+
+Input: nums = [112,131,411]
+
+Output: -1
+
+Explanation:
+
+Each numbers largest digit in order is [2,3,4].
+
+Example 2:
+
+Input: nums = [2536,1613,3366,162]
+
+Output: 5902
+
+Explanation:
+
+All the numbers have 6 as their largest digit, so the answer is 2536 + 3366 = 5902.
+
+Example 3:
+
+Input: nums = [51,71,17,24,42]
+
+Output: 88
+
+Explanation:
+
+Each number's largest digit in order is [5,7,7,4,4].
+
+So we have only two possible pairs, 71 + 17 = 88 and 24 + 42 = 66.
+
+ 
+
+Constraints:
+
+2 <= nums.length <= 100
+1 <= nums[i] <= 104
+solution:
+from typing import List
+
+class Solution:
+    def maxSum(self, nums: List[int]) -> int:
+        best = {}
+        ans = -1
+
+        for x in nums:
+            d = max(str(x))
+            if d in best:
+                ans = max(ans, best[d] + x)
+                best[d] = max(best[d], x)
+            else:
+                best[d] = x
+
+        return ans
+
+l = 5

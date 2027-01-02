@@ -1,0 +1,257 @@
+Leetcode:
+1. 598. Range Addition II
+Easy
+Topics
+premium lock icon
+Companies
+You are given an m x n matrix M initialized with all 0's and an array of operations ops, where ops[i] = [ai, bi] means M[x][y] should be incremented by one for all 0 <= x < ai and 0 <= y < bi.
+
+Count and return the number of maximum integers in the matrix after performing all the operations.
+
+ 
+
+Example 1:
+
+
+Input: m = 3, n = 3, ops = [[2,2],[3,3]]
+Output: 4
+Explanation: The maximum integer in M is 2, and there are four of it in M. So return 4.
+Example 2:
+
+Input: m = 3, n = 3, ops = [[2,2],[3,3],[3,3],[3,3],[2,2],[3,3],[3,3],[3,3],[2,2],[3,3],[3,3],[3,3]]
+Output: 4
+Example 3:
+
+Input: m = 3, n = 3, ops = []
+Output: 9
+ 
+
+Constraints:
+
+1 <= m, n <= 4 * 104
+0 <= ops.length <= 104
+ops[i].length == 2
+1 <= ai <= m
+1 <= bi <= n
+solution:
+from typing import List
+
+class Solution:
+    def maxCount(self, m: int, n: int, ops: List[List[int]]) -> int:
+        return min((a for a, _ in ops), default=m) * min((b for _, b in ops), default=n)
+
+2. 3936. Minimum Swaps to Move Zeros to End
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given an integer array nums.
+
+In one operation, you can choose any two distinct indices i and j and swap nums[i] and nums[j].
+
+Return an integer denoting the minimum number of operations required to move all 0s to the end of the array.
+
+ 
+
+Example 1:
+
+Input: nums = [0,1,0,3,12]
+
+Output: 2
+
+Explanation:
+
+We perform the following swap operations:
+
+Swap nums[0] and nums[3], giving nums = [3, 1, 0, 0, 12].
+Swap nums[2] and nums[4], giving nums = [3, 1, 12, 0, 0].
+Thus, the answer is 2.
+
+Example 2:
+
+Input: nums = [0,1,0,2]
+
+Output: 1
+
+Explanation:
+
+We perform the following swap operations:
+
+Swap nums[0] and nums[3], giving nums = [2, 1, 0, 0].
+Thus, the answer is 1.
+
+Example 3:
+
+Input: nums = [1,2,0]
+
+Output: 0
+
+Explanation:
+
+The array already satisfies the condition. Therefore, no swap operations are needed.
+
+ 
+
+Constraints:
+
+1 <= nums.length <= 100
+0 <= nums[i] <= 100
+solution:
+from typing import List
+
+class Solution:
+    def minimumSwaps(self, nums: List[int]) -> int:
+        zeros = nums.count(0)
+        return nums[:len(nums) - zeros].count(0)
+
+3. 860. Lemonade Change
+Easy
+Topics
+premium lock icon
+Companies
+At a lemonade stand, each lemonade costs $5. Customers are standing in a queue to buy from you and order one at a time (in the order specified by bills). Each customer will only buy one lemonade and pay with either a $5, $10, or $20 bill. You must provide the correct change to each customer so that the net transaction is that the customer pays $5.
+
+Note that you do not have any change in hand at first.
+
+Given an integer array bills where bills[i] is the bill the ith customer pays, return true if you can provide every customer with the correct change, or false otherwise.
+
+ 
+
+Example 1:
+
+Input: bills = [5,5,5,10,20]
+Output: true
+Explanation: 
+From the first 3 customers, we collect three $5 bills in order.
+From the fourth customer, we collect a $10 bill and give back a $5.
+From the fifth customer, we give a $10 bill and a $5 bill.
+Since all customers got correct change, we output true.
+Example 2:
+
+Input: bills = [5,5,10,10,20]
+Output: false
+Explanation: 
+From the first two customers in order, we collect two $5 bills.
+For the next two customers in order, we collect a $10 bill and give back a $5 bill.
+For the last customer, we can not give the change of $15 back because we only have two $10 bills.
+Since not every customer received the correct change, the answer is false.
+ 
+
+Constraints:
+
+1 <= bills.length <= 105
+bills[i] is either 5, 10, or 20.
+solution:
+from typing import List
+
+class Solution:
+    def lemonadeChange(self, bills: List[int]) -> bool:
+        f = t = 0
+        for b in bills:
+            if b == 5: f += 1
+            elif b == 10: f, t = f - 1, t + 1
+            else: t, f = (t - 1, f - 1) if t and f else (t, f - 3)
+            if f < 0: return False
+        return True
+
+4. 2465. Number of Distinct Averages
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+You are given a 0-indexed integer array nums of even length.
+
+As long as nums is not empty, you must repetitively:
+
+Find the minimum number in nums and remove it.
+Find the maximum number in nums and remove it.
+Calculate the average of the two removed numbers.
+The average of two numbers a and b is (a + b) / 2.
+
+For example, the average of 2 and 3 is (2 + 3) / 2 = 2.5.
+Return the number of distinct averages calculated using the above process.
+
+Note that when there is a tie for a minimum or maximum number, any can be removed.
+
+ 
+
+Example 1:
+
+Input: nums = [4,1,4,0,3,5]
+Output: 2
+Explanation:
+1. Remove 0 and 5, and the average is (0 + 5) / 2 = 2.5. Now, nums = [4,1,4,3].
+2. Remove 1 and 4. The average is (1 + 4) / 2 = 2.5, and nums = [4,3].
+3. Remove 3 and 4, and the average is (3 + 4) / 2 = 3.5.
+Since there are 2 distinct numbers among 2.5, 2.5, and 3.5, we return 2.
+Example 2:
+
+Input: nums = [1,100]
+Output: 1
+Explanation:
+There is only one average to be calculated after removing 1 and 100, so we return 1.
+ 
+
+Constraints:
+
+2 <= nums.length <= 100
+nums.length is even.
+0 <= nums[i] <= 100
+solution:
+from typing import List
+
+class Solution:
+    def distinctAverages(self, nums: List[int]) -> int:
+        nums.sort()
+        n = len(nums)
+        return len({nums[i] + nums[n - 1 - i] for i in range(n // 2)})
+
+5. 697. Degree of an Array
+Easy
+Topics
+premium lock icon
+Companies
+Hint
+Given a non-empty array of non-negative integers nums, the degree of this array is defined as the maximum frequency of any one of its elements.
+
+Your task is to find the smallest possible length of a (contiguous) subarray of nums, that has the same degree as nums.
+
+ 
+
+Example 1:
+
+Input: nums = [1,2,2,3,1]
+Output: 2
+Explanation: 
+The input array has a degree of 2 because both elements 1 and 2 appear twice.
+Of the subarrays that have the same degree:
+[1, 2, 2, 3, 1], [1, 2, 2, 3], [2, 2, 3, 1], [1, 2, 2], [2, 2, 3], [2, 2]
+The shortest length is 2. So return 2.
+Example 2:
+
+Input: nums = [1,2,2,3,1,4,2]
+Output: 6
+Explanation: 
+The degree is 3 because the element 2 is repeated 3 times.
+So [2,2,3,1,4,2] is the shortest subarray, therefore returning 6.
+ 
+
+Constraints:
+
+nums.length will be between 1 and 50,000.
+nums[i] will be an integer between 0 and 49,999.
+solution:
+from typing import List
+from collections import defaultdict
+
+class Solution:
+    def findShortestSubArray(self, nums: List[int]) -> int:
+        pos = defaultdict(list)
+        for i, x in enumerate(nums):
+            pos[x].append(i)
+        d = max(map(len, pos.values()))
+        return min(v[-1] - v[0] + 1 for v in pos.values() if len(v) == d)
+
+l= 5
